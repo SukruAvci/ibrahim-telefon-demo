@@ -32,13 +32,13 @@
   <div class="wrap top-in">
     <a class="logo" href="#"><span class="logo-mark" data-shop="initial"></span><span data-shop="name"></span></a>
     <nav class="nav" aria-label="Ana menü">
-      <a href="#hizmetler">Hizmetler</a>
       <a href="#fiyat">Fiyat öğren</a>
+      <a href="#hizmetler">Hizmetler</a>
       <a href="#cihazlar">Alım-satım</a>
       <a href="#sss">Sık sorulanlar</a>
       <a href="#iletisim">İletişim</a>
     </nav>
-    <span class="status" id="status" aria-live="polite"></span>
+    <span class="status" id="status"></span>
     <a class="btn btn-ink btn-sm" data-call href="#">Ara</a>
   </div>
 </header>
@@ -46,37 +46,24 @@
 <main>
   <section class="hero wrap">
     <div class="hero-copy">
-      <p class="eyebrow">Telefon tamiri · <span data-shop="district"></span></p>
       <h1>Telefonunuz mu bozuldu?<br>Hemen bakalım.</h1>
-      <p class="lead">Ekran, batarya, şarj soketi, anakart, sıvı teması. Önce teşhis, sonra net fiyat; <strong>siz onaylamadan hiçbir işleme başlamayız.</strong></p>
+      <p class="lead"><span data-shop="district"></span>'de telefon tamiri: ekran, batarya, şarj soketi, anakart, sıvı teması. Önce teşhis, sonra net fiyat; <strong>siz onaylamadan hiçbir işleme başlamayız.</strong> Tamirlere <span data-shop="warranty"></span> ay garanti.</p>
       <div class="cta-row">
         <a class="btn btn-accent" href="#fiyat">Fiyatı öğren</a>
         <a class="btn btn-line" data-wa href="#">WhatsApp'tan yaz</a>
       </div>
-      <ul class="proof">
-        <li><b>Onay almadan işlem yok</b></li>
-        <li><b data-shop="warranty"></b> ay tamir garantisi</li>
-        <li id="proofRating"></li>
-        <li><b>Ankara içi</b> adresten alım-teslim</li>
-      </ul>
+      <ul class="fis" id="heroFis" aria-label="Dükkân hakkında"></ul>
     </div>
     <div class="hero-art">
-      <img class="hero-photo" src="images/dukkan-ic.jpg" alt="İbrahim Telefon dükkânının içi: raflarda aksesuarlar" width="750" height="862" fetchpriority="high">
+      <img class="hero-photo" src="images/tezgah.jpg" alt="Mikroskop ve aletlerle dolu tamir tezgâhı, üzerinde açılmış bir telefon" width="1000" height="1333" fetchpriority="high">
       <div class="tag tag-1">Ekran değişimi</div>
       <div class="tag tag-2">Anakart tamiri</div>
     </div>
   </section>
 
-  <section class="wrap sec" id="hizmetler">
-    <p class="eyebrow">Hizmetler</p>
-    <h2>Neleri tamir ediyoruz?</h2>
-    <div class="svc" id="svcGrid"></div>
-  </section>
-
   <section class="band" id="fiyat">
     <div class="wrap est">
       <div class="est-head">
-        <p class="eyebrow">Fiyat öğren</p>
         <h2 id="estTitle">Üç tıkta tahmini fiyat.</h2>
         <p class="muted" id="estLead"></p>
         <ul class="why">
@@ -84,6 +71,7 @@
           <li><b>Parça kalitesi:</b> orijinal ve muadil parça arasında fiyat farkı olur.</li>
           <li><b>Hasarın boyutu:</b> ekranla birlikte çerçeve veya anakart etkilendiyse fiyat değişir.</li>
         </ul>
+        <p class="faq-jump"><a href="#sss-veri">Fotoğraflarım, verilerim silinir mi?</a></p>
       </div>
       <div class="est-card">
         <div class="step"><span class="n">1</span> Marka</div>
@@ -97,8 +85,17 @@
     </div>
   </section>
 
+  <section class="wrap sec" id="hizmetler">
+    <h2>Neleri tamir ediyoruz?</h2>
+    <p class="svc-note" id="svcNote"></p>
+    <div class="svc" id="svcGrid"></div>
+  </section>
+
+  <section class="wrap sec" id="yorumlar" hidden>
+    <div id="reviews"></div>
+  </section>
+
   <section class="wrap sec" id="surec">
-    <p class="eyebrow">Nasıl çalışıyoruz</p>
     <h2>Dört adımda, sürprizsiz.</h2>
     <ol class="steps">
       <li><span class="n">1</span><h3>Getirin ya da biz gelelim</h3><p>Dükkâna uğrayın veya Ankara içinde adresinizden cihazınızı alalım.</p></li>
@@ -109,7 +106,6 @@
   </section>
 
   <section class="wrap sec" id="galeri">
-    <p class="eyebrow">Dükkândan kareler</p>
     <h2>İşi nasıl yaptığımızı görün.</h2>
     <div class="gallery" id="gallery"></div>
   </section>
@@ -118,23 +114,17 @@
     <div class="wrap sec">
       <div class="sec-head">
         <div>
-          <p class="eyebrow">Alım · Satım · Aksesuar</p>
           <h2>Satışa hazır telefonlar.</h2>
         </div>
         <div class="chips chips-dark" id="phoneFilter" role="radiogroup" aria-label="Marka filtresi"></div>
       </div>
-      <div class="grid" id="phoneGrid"></div>
+      <div class="grid" id="phoneGrid" role="region" aria-label="Satışa hazır telefonlar" tabindex="0"></div>
       <p class="fine" id="stockNote"></p>
       <div class="grid info-row" id="infoRow"></div>
     </div>
   </section>
 
-  <section class="wrap sec" id="yorumlar" hidden>
-    <div id="reviews"></div>
-  </section>
-
   <section class="wrap sec faq" id="sss">
-    <p class="eyebrow">Sık sorulanlar</p>
     <h2>Kafanıza takılanlar.</h2>
     <div id="faqList"></div>
   </section>
@@ -142,7 +132,6 @@
   <section class="band" id="iletisim">
     <div class="wrap contact">
       <div>
-        <p class="eyebrow">İletişim</p>
         <h2>Dükkâna uğrayın.</h2>
         <p class="addr" data-shop="address"></p>
         <table class="hours" id="hoursTable" aria-label="Çalışma saatleri"></table>

@@ -35,11 +35,14 @@ window.MODELS = [
   { brand: "Apple", name: "iPhone 13 serisi", tier: "mid" },
   { brand: "Apple", name: "iPhone 12 serisi", tier: "mid" },
   { brand: "Apple", name: "iPhone 11 ve eski", tier: "eco" },
+  { brand: "Apple", name: "Modelimi bilmiyorum", tier: null },
   { brand: "Samsung", name: "Galaxy S serisi", tier: "pro" },
   { brand: "Samsung", name: "Galaxy A serisi", tier: "mid" },
   { brand: "Samsung", name: "Galaxy M / diğer", tier: "eco" },
+  { brand: "Samsung", name: "Modelimi bilmiyorum", tier: null },
   { brand: "Xiaomi", name: "Xiaomi / Mi serisi", tier: "mid" },
   { brand: "Xiaomi", name: "Redmi serisi", tier: "eco" },
+  { brand: "Xiaomi", name: "Modelimi bilmiyorum", tier: null },
   { brand: "Diğer", name: "Diğer telefon", tier: "eco" },
   { brand: "Diğer", name: "Tablet", tier: "eco" }
 ];
@@ -48,16 +51,19 @@ window.MODELS = [
 // prices: null ise fiyat gösterilmez, müşteri WhatsApp'a yönlendirilir.
 // diag: true ise "önce teşhis gerekir" mesajı gösterilir.
 // mins: "30–60 dk" gibi süre yazılırsa gösterilir; boşsa gösterilmez.
+// hint: müşterinin kendi şikâyetiyle kısa açıklama (hizmet kartında görünür).
+// group: hesaplayıcıdaki arıza grubu (sik · teshis · diger).
+// device: bu bir arıza değil cihaz türüdür; yalnızca hizmet kartı olur, tıklanınca o cihazı seçer.
 window.REPAIRS = [
-  { id: "ekran",    name: "Ekran değişimi",            icon: "▭", mins: "", prices: null },
-  { id: "batarya",  name: "Batarya değişimi",          icon: "▮", mins: "", prices: null },
-  { id: "sarj",     name: "Şarj soketi değişimi",      icon: "⌁", mins: "", prices: null },
-  { id: "anakart",  name: "Anakart tamiri",            icon: "▦", mins: "", prices: null, diag: true },
-  { id: "su",       name: "Sıvı temaslı cihaz",        icon: "≈", mins: "", prices: null, diag: true },
-  { id: "yazilim",  name: "Yazılım ve kayıt işlemleri", icon: "{ }", mins: "", prices: null },
-  { id: "guc",      name: "Güç tuşu tamiri",           icon: "◉", mins: "", prices: null },
-  { id: "ses",      name: "Hoparlör / mikrofon",       icon: "♪", mins: "", prices: null },
-  { id: "tablet",   name: "Tablet tamiri",             icon: "▤", mins: "", prices: null }
+  { id: "ekran",   name: "Ekran değişimi",         hint: "Kırık, çizgili ya da dokunmatik çalışmıyor", group: "sik", mins: "", prices: null },
+  { id: "batarya", name: "Batarya değişimi",       hint: "Çabuk bitiyor, şişti, kendini kapatıyor", group: "sik", mins: "", prices: null },
+  { id: "sarj",    name: "Şarj soketi değişimi",   hint: "Şarj almıyor, kablo oynuyor", group: "sik", mins: "", prices: null },
+  { id: "anakart", name: "Anakart tamiri",         hint: "Açılmıyor, logoda takılıyor", group: "teshis", mins: "", prices: null, diag: true },
+  { id: "su",      name: "Suya düşen, ıslanan cihaz", hint: "Su, çay ya da başka bir sıvı değdi", group: "teshis", mins: "", prices: null, diag: true },
+  { id: "yazilim", name: "Kayıt ve yazılım işleri", hint: "Donuyor, güncelleme ya da kayıt sorunu", group: "diger", mins: "", prices: null },
+  { id: "guc",     name: "Güç tuşu tamiri",        hint: "Tuş basmıyor ya da takılı kaldı", group: "diger", mins: "", prices: null },
+  { id: "ses",     name: "Hoparlör ve mikrofon",   hint: "Ses gelmiyor, karşı taraf duymuyor", group: "diger", mins: "", prices: null },
+  { id: "tablet",  name: "Tablet tamiri",          hint: "Tablette ekran, batarya, şarj", device: { brand: "Diğer", model: "Tablet" } }
 ];
 
 // DEMO: gerçek fiyatlar girilene kadar hesaplayıcının nasıl çalıştığını göstermek için ÖRNEK fiyatlar.
@@ -95,7 +101,7 @@ window.PHONES_SAMPLE = [
 
 // Dükkândan kareler (images/ klasöründeki dosyalar). Yenisini eklemek için dosyayı klasöre atıp buraya satır yazın.
 window.GALLERY = [
-  { src: "images/tezgah.jpg",            alt: "Mikroskop ve ekipmanlarla dolu tamir tezgâhı", cap: "Tamir tezgâhı" },
+  { src: "images/dukkan-ic.jpg",         alt: "Dükkânın içi: raflarda telefon aksesuarları", cap: "Dükkânımız" },
   { src: "images/anakart-mikroskop.jpg", alt: "Mikroskop altında bir telefon anakartı",        cap: "Anakart onarımı" },
   { src: "images/arka-cam-hasari.jpg",   alt: "Arka camı kırılmış mavi iPhone",                cap: "Arka cam hasarı" },
   { src: "images/raf-telefon.jpg",       alt: "Elde tutulan telefon, arkada ekran koruyucu rafları", cap: "Telefon ve aksesuar rafı" },
@@ -105,7 +111,7 @@ window.GALLERY = [
 window.FAQ = [
   ["Fiyat nasıl belirleniyor?", "Modelinize ve arızaya göre değişir. Modelinizi ve sorunu WhatsApp'tan yazın, fiyatı söyleyelim. Siz onaylamadan işleme başlamayız."],
   ["Tamir ne kadar sürer?", "Arızaya ve parçanın stokta olup olmadığına göre değişir. Cihazı gördükten sonra süreyi söyleriz."],
-  ["Garanti veriyor musunuz?", "Evet, yaptığımız tamirlere 1 ay garanti veriyoruz. Kapsamını işlemden önce söyleriz."],
+  ["Garanti veriyor musunuz?", "Evet, yaptığımız tamirlere {garanti} ay garanti veriyoruz. Kapsamını işlemden önce söyleriz."],
   ["Verilerim silinir mi?", "Ekran, batarya gibi işlemlerde verilere dokunulmaz. Yine de tamirden önce yedek almanızı öneririz; yazılım işlemlerinde bu gerekir."],
   ["Cihazımı adresimden alıyor musunuz?", "Ankara içinde adresinizden alıp tamirden sonra teslim ediyoruz. Ayrıntı için arayın ya da WhatsApp'tan yazın."],
   ["Telefon alım satımı yapıyor musunuz?", "Evet, sıfır ve ikinci el telefon alım satımı yapıyoruz. Aradığınız modeli ya da satmak istediğinizi yazın, durumunu ve fiyatını konuşalım."]
