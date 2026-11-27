@@ -3,28 +3,46 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>İbrahim Telefon · Keçiören Telefon Tamiri</title>
-<meta name="description" content="Keçiören Ufuktepe'de telefon tamiri: ekran, batarya, şarj soketi, anakart, sıvı teması. Sıfır ve ikinci el telefon alım satım. Ankara içi adresten alım-teslim.">
+<title>İbrahim Telefon · Keçiören Telefon Tamiri ve Özel Teknik Servis</title>
+<meta name="description" content="Keçiören Ufuktepe'de bağımsız teknik servis: ekran, batarya, şarj soketi, anakart, sıvı teması tamiri. Sıfır ve ikinci el telefon alım satım ve takas. Ankara içi adresten alım-teslim.">
 <meta name="robots" content="noindex">
 <meta name="theme-color" content="#f6f3ec">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
-<!-- Yayına alırken https://ALAN-ADI.com yazan yerleri gerçek site adresiyle değiştirin (aşağıdaki 3 satır). -->
+<!-- Demo kopyası: GitHub Pages adresi ve noindex. Ana projede ALAN-ADI.com yer tutucusu var. -->
 <link rel="canonical" href="https://sukruavci.github.io/ibrahim-telefon-demo/">
 <meta property="og:type" content="website">
 <meta property="og:locale" content="tr_TR">
 <meta property="og:site_name" content="İbrahim Telefon">
-<meta property="og:title" content="İbrahim Telefon · Keçiören Telefon Tamiri">
-<meta property="og:description" content="Ekran, batarya, şarj soketi, anakart, sıvı teması. Sıfır ve ikinci el telefon alım satım. Ufuktepe, Keçiören · 0506 051 74 06">
+<meta property="og:title" content="İbrahim Telefon · Keçiören Telefon Tamiri ve Özel Teknik Servis">
+<meta property="og:description" content="Bağımsız teknik servis: ekran, batarya, şarj soketi, anakart, sıvı teması. Sıfır ve ikinci el telefon alım satım ve takas. Ufuktepe, Keçiören · 0506 051 74 06">
 <meta property="og:url" content="https://sukruavci.github.io/ibrahim-telefon-demo/">
-<meta property="og:image" content="https://sukruavci.github.io/ibrahim-telefon-demo/images/paylasim.jpg">
+<meta property="og:image" content="https://sukruavci.github.io/ibrahim-telefon-demo/assets/images/paylasim.jpg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="İbrahim Telefon dükkânının içi ve telefon numarası">
 <meta name="twitter:card" content="summary_large_image">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=DM+Sans:wght@400;500;700&display=swap" rel="stylesheet">
+<link rel="preload" href="assets/fonts/bricolage-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="style.css">
+<!-- Yerel arama için işletme bilgisi (schema.org). data.js'te adres, telefon veya saat değişirse burayı da güncelleyin. -->
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "MobilePhoneStore",
+  "name": "İbrahim Telefon",
+  "description": "Keçiören Ufuktepe'de bağımsız teknik servis: telefon ve tablet tamiri; sıfır ve ikinci el telefon alım satım ve takas.",
+  "url": "https://sukruavci.github.io/ibrahim-telefon-demo/",
+  "image": "https://sukruavci.github.io/ibrahim-telefon-demo/assets/images/paylasim.jpg",
+  "telephone": "+905060517406",
+  "address": { "@type": "PostalAddress", "streetAddress": "Osmangazi Caddesi No:22/A, Ufuktepe", "addressLocality": "Keçiören", "addressRegion": "Ankara", "postalCode": "06280", "addressCountry": "TR" },
+  "geo": { "@type": "GeoCoordinates", "latitude": 40.0089997, "longitude": 32.8573411 },
+  "openingHoursSpecification": [
+    { "@type": "OpeningHoursSpecification", "dayOfWeek": ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday"], "opens": "09:30", "closes": "23:00" },
+    { "@type": "OpeningHoursSpecification", "dayOfWeek": "Saturday", "opens": "10:00", "closes": "23:00" }
+  ],
+  "areaServed": { "@type": "City", "name": "Ankara" },
+  "hasMap": "https://www.google.com/maps/search/?api=1&query=40.0089997,32.8573411"
+}
+</script>
 </head>
 <body>
 
@@ -46,16 +64,24 @@
 <main>
   <section class="hero wrap">
     <div class="hero-copy">
-      <h1>Telefonunuz mu bozuldu?<br>Hemen bakalım.</h1>
-      <p class="lead"><span data-shop="district"></span>'de telefon tamiri: ekran, batarya, şarj soketi, anakart, sıvı teması. Önce teşhis, sonra net fiyat; <strong>siz onaylamadan hiçbir işleme başlamayız.</strong> Tamirlere <span data-shop="warranty"></span> ay garanti.</p>
+      <h1 class="hero-h1">
+        <span class="sr-only">Keçiören'de telefonunuz mu bozuldu? Hemen bakalım.</span>
+        <span aria-hidden="true">
+          <span class="h1-line">Telefonunuz</span>
+          <span class="swap"><span>bozuldu mu?</span><span>kırıldı mı?</span><span>suya mı düştü?</span><span>açılmıyor mu?</span><span>şarj olmuyor mu?</span></span>
+          <span class="h1-line h1-place">Keçiören'de <mark class="hl">hemen bakalım.</mark></span>
+        </span>
+      </h1>
+      <p class="lead">Ufuktepe'de bağımsız teknik servis: ekran, batarya, şarj soketi, anakart, sıvı teması. Önce teşhis, sonra net fiyat; <strong>siz onaylamadan hiçbir işleme başlamayız.</strong> Tamirlere <span data-shop="warranty"></span> ay işçilik garantisi (sıvı teması ve fiziksel darbe hariç).</p>
       <div class="cta-row">
-        <a class="btn btn-accent" href="#fiyat">Fiyatı öğren</a>
-        <a class="btn btn-line" data-wa href="#">WhatsApp'tan yaz</a>
+        <a class="btn btn-accent" data-wa="Merhaba, telefonum için tamir bilgisi almak istiyorum. Cihazım ve sorunu: " href="#" target="_blank" rel="noopener noreferrer">WhatsApp'tan yaz</a>
+        <a class="btn btn-line" data-call href="#">Hemen ara</a>
       </div>
+      <p class="hero-jump"><a href="#fiyat">ya da üç tıkta tahmini fiyatı görün ↓</a></p>
       <ul class="fis" id="heroFis" aria-label="Dükkân hakkında"></ul>
     </div>
     <div class="hero-art">
-      <img class="hero-photo" src="images/tezgah.jpg" alt="Mikroskop ve aletlerle dolu tamir tezgâhı, üzerinde açılmış bir telefon" width="1000" height="1333" fetchpriority="high">
+      <img class="hero-photo" src="assets/images/tezgah.webp" alt="Mikroskop ve aletlerle dolu tamir tezgâhı, üzerinde açılmış bir telefon" width="1000" height="1333" fetchpriority="high">
       <div class="tag tag-1">Ekran değişimi</div>
       <div class="tag tag-2">Anakart tamiri</div>
     </div>
@@ -68,7 +94,7 @@
         <p class="muted" id="estLead"></p>
         <ul class="why">
           <li><b>Model:</b> yeni ve üst modellerde parça genelde pahalıdır.</li>
-          <li><b>Parça kalitesi:</b> orijinal ve muadil parça arasında fiyat farkı olur.</li>
+          <li><b>Parça seçimi:</b> yüksek kaliteli (A kalite) yedek parça ya da isteğe göre muadil / orijinal çıkma parça seçenekleri; fiyat seçime göre değişir.</li>
           <li><b>Hasarın boyutu:</b> ekranla birlikte çerçeve veya anakart etkilendiyse fiyat değişir.</li>
         </ul>
         <p class="faq-jump"><a href="#sss-veri">Fotoğraflarım, verilerim silinir mi?</a></p>
@@ -78,8 +104,8 @@
         <div class="chips" id="brandChips" role="radiogroup" aria-label="Marka"></div>
         <div class="step"><span class="n">2</span> Model</div>
         <div class="chips" id="modelChips" role="radiogroup" aria-label="Model"></div>
-        <div class="step"><span class="n">3</span> Sorun</div>
-        <div class="chips" id="repairChips" role="radiogroup" aria-label="Sorun"></div>
+        <div class="step"><span class="n">3</span> Sorun <span class="step-note">birden fazla seçebilirsiniz</span></div>
+        <div class="chips" id="repairChips" role="group" aria-label="Sorun (birden fazla seçebilirsiniz)"></div>
         <div class="result" id="result" aria-live="polite"></div>
       </div>
     </div>
@@ -91,8 +117,14 @@
     <div class="svc" id="svcGrid"></div>
   </section>
 
-  <section class="wrap sec" id="yorumlar" hidden>
-    <div id="reviews"></div>
+  <section class="wrap sec" id="yorumlar">
+    <div class="rev-box">
+      <div>
+        <h2>Google Yorumlarımızı İnceleyin</h2>
+        <p class="muted">Müşterilerimizin yorumlarını işletmemizin Google Haritalar profilinde okuyabilirsiniz.</p>
+      </div>
+      <a class="btn btn-ink" data-reviews href="#" target="_blank" rel="noopener noreferrer">Google'da yorumları gör</a>
+    </div>
   </section>
 
   <section class="wrap sec" id="surec">
@@ -101,7 +133,7 @@
       <li><span class="n">1</span><h3>Getirin ya da biz gelelim</h3><p>Dükkâna uğrayın veya Ankara içinde adresinizden cihazınızı alalım.</p></li>
       <li><span class="n">2</span><h3>Teşhis</h3><p>Arızanın sebebini kontrol edip size söyleriz.</p></li>
       <li><span class="n">3</span><h3>Siz karar verin</h3><p>Net fiyatı öğrenin; onayınız olmadan işleme başlamayız.</p></li>
-      <li><span class="n">4</span><h3>Garantili teslim</h3><p>Tamir edilip test edilir, garantisiyle teslim edilir.</p></li>
+      <li><span class="n">4</span><h3>Garantili teslim</h3><p>Tamir edilip test edilir; işçilik garantisiyle teslim edilir (sıvı teması ve fiziksel darbe hariç).</p></li>
     </ol>
   </section>
 
@@ -112,15 +144,12 @@
 
   <section class="band band-dark" id="cihazlar">
     <div class="wrap sec">
-      <div class="sec-head">
-        <div>
-          <h2>Satışa hazır telefonlar.</h2>
-        </div>
-        <div class="chips chips-dark" id="phoneFilter" role="radiogroup" aria-label="Marka filtresi"></div>
+      <h2>Sıfır &amp; İkinci El Cihaz Alım-Satım ve Takas</h2>
+      <p class="trade-lead">Sıfır ve ikinci el telefon alıyor, satıyor, takas yapıyoruz. Elimizdeki cihazları ve güncel fiyatlarını WhatsApp'tan iletelim. Telefonunuzu satmak ya da takas etmek isterseniz modelini ve durumunu yazın, teklifimizi söyleyelim. Cihazı dükkânda birlikte inceleyip öyle anlaşırız.</p>
+      <div class="cta-row">
+        <a class="btn btn-accent" data-wa="Merhaba, güncel cihazlarınızı ve fiyatlarını öğrenmek istiyorum. Aradığım model: " href="#" target="_blank" rel="noopener noreferrer">Güncel Cihaz ve Fiyat Bilgisi Al</a>
+        <a class="btn btn-line-dark" data-wa="Merhaba, telefonumu satmak / takas etmek istiyorum. Model ve durumu: " href="#" target="_blank" rel="noopener noreferrer">Telefonunu Sat / Takas Teklifi Al</a>
       </div>
-      <div class="grid" id="phoneGrid" role="region" aria-label="Satışa hazır telefonlar" tabindex="0"></div>
-      <p class="fine" id="stockNote"></p>
-      <div class="grid info-row" id="infoRow"></div>
     </div>
   </section>
 
@@ -133,34 +162,44 @@
     <div class="wrap contact">
       <div>
         <h2>Dükkâna uğrayın.</h2>
-        <p class="addr" data-shop="address"></p>
-        <table class="hours" id="hoursTable" aria-label="Çalışma saatleri"></table>
+        <p class="lead">Gelmeden önce arayabilir ya da WhatsApp'tan yazabilirsiniz. Ankara içinde cihazınızı adresinizden de alıyoruz.</p>
         <div class="cta-row">
           <a class="btn btn-ink" data-call href="#">Ara</a>
-          <a class="btn btn-accent" data-wa href="#">WhatsApp</a>
-          <a class="btn btn-line" data-maps href="#" target="_blank" rel="noopener">Yol tarifi</a>
+          <a class="btn btn-accent" data-wa="Merhaba, dükkâna gelmeden önce bilgi almak istiyorum. " href="#" target="_blank" rel="noopener noreferrer">WhatsApp</a>
         </div>
       </div>
-      <div class="map-slot">
-        <iframe id="mapFrame" title="İbrahim Telefon konumu: Osmangazi Caddesi 22/A, Ufuktepe, Keçiören" loading="lazy" referrerpolicy="no-referrer-when-downgrade" allowfullscreen></iframe>
+      <div class="visit-card">
+        <h3>Adres</h3>
+        <p class="addr" data-shop="address"></p>
+        <h3>Çalışma saatleri</h3>
+        <table class="hours" id="hoursTable" aria-label="Çalışma saatleri"></table>
+        <a class="btn btn-accent visit-btn" data-maps href="#" target="_blank" rel="noopener noreferrer">Google Haritalar'da Yol Tarifi Al</a>
       </div>
     </div>
   </section>
 </main>
 
 <footer class="foot">
-  <div class="wrap foot-in">
-    <span>© <span id="yr"></span> <span data-shop="name"></span></span>
-    <span class="muted">Fiyatlar cihaz görüldükten sonra netleşir.</span>
-    <span class="muted" id="legalLine"></span>
-    <a class="foot-link" href="gizlilik.html">Gizlilik ve KVKK</a>
+  <div class="wrap foot-grid">
+    <div class="foot-col">
+      <b data-shop="name"></b>
+      <span class="muted" id="legalLine"></span>
+      <span data-shop="address"></span>
+      <span>Telefon / WhatsApp: <a data-call href="#" data-shop="phone"></a></span>
+      <span id="emailLine">E-posta: <a id="emailLink" href="#"></a></span>
+    </div>
+    <div class="foot-col">
+      <a class="foot-link" href="gizlilik.html">KVKK Aydınlatma Metni</a>
+      <a class="foot-link" href="cerez.html">Çerez Politikası</a>
+    </div>
+    <p class="foot-note muted">Bağımsız özel teknik servistir; sitede adı geçen telefon markalarının resmi temsilcisi değildir. Marka adları yalnızca hangi cihazlara hizmet verildiğini belirtmek için kullanılır. Fiyatlar cihaz görüldükten sonra netleşir. © <span id="yr"></span></p>
   </div>
 </footer>
 
 <nav class="dock" aria-label="Hızlı iletişim">
   <a data-call href="#">Ara</a>
-  <a data-wa href="#" class="dock-wa">WhatsApp</a>
-  <a data-maps href="#" target="_blank" rel="noopener">Yol tarifi</a>
+  <a data-wa href="#" target="_blank" rel="noopener noreferrer" class="dock-wa">WhatsApp</a>
+  <a data-maps href="#" target="_blank" rel="noopener noreferrer">Yol tarifi</a>
 </nav>
 
 <script src="data.js"></script>

@@ -3,10 +3,9 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Gizlilik ve KVKK · İbrahim Telefon</title>
+<title>KVKK Aydınlatma Metni · İbrahim Telefon</title>
 <meta name="robots" content="noindex">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
-<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=DM+Sans:wght@400;500;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="style.css">
 </head>
 <body>
@@ -19,18 +18,18 @@
 
 <main class="wrap doc">
   <a class="back" href="index.html">← Ana sayfaya dön</a>
-  <h1>Gizlilik ve KVKK aydınlatma metni</h1>
-  <p class="muted">Son güncelleme: <span id="date"></span></p>
+  <h1>KVKK Aydınlatma Metni</h1>
+  <p class="muted">Son güncelleme: 27 Kasım 2026</p>
 
   <h2>Veri sorumlusu</h2>
-  <p><b data-shop="name"></b><span id="legalInfo"></span><br><span data-shop="address"></span><br>Telefon / WhatsApp: <a data-call href="#" id="phoneLink"></a></p>
+  <p><b data-shop="name"></b><span id="legalInfo"></span><br><span data-shop="address"></span><br>Telefon / WhatsApp: <a data-call href="#" data-shop="phone"></a><span id="emailLine"><br>E-posta: <a id="emailLink" href="#"></a></span></p>
 
   <h2>Hangi bilgileri işliyoruz?</h2>
   <ul>
     <li><b>Bu internet sitesi</b> sizden form veya kayıt yoluyla kişisel bilgi toplamaz.</li>
     <li><b>Bizimle iletişime geçtiğinizde</b> (telefon, WhatsApp) paylaştığınız ad, telefon numarası, cihaz modeli ve arıza bilgisi.</li>
     <li><b>Tamir için bıraktığınız cihazda</b> bulunabilecek kişisel veriler. Bu verilere yalnızca arızayı teşhis etmek ve gidermek için gerekli ölçüde erişilir.</li>
-    <li id="analyticsItem"><b>Ziyaret ölçümü:</b> Hangi düğmelere (Ara, WhatsApp, Yol tarifi) kaç kez tıklandığını, çerez kullanmadan ve kişiyi tanımlamadan sayan bir hizmet kullanıyoruz.</li>
+    <li><b>Ziyaret ölçümü yapılmaz:</b> sitede analiz, reklam veya takip aracı yoktur.</li>
   </ul>
 
   <h2>Neden kullanıyoruz?</h2>
@@ -41,7 +40,7 @@
   </ul>
 
   <h2>Üçüncü taraflar</h2>
-  <p>Bilgileriniz pazarlama amacıyla satılmaz veya paylaşılmaz. Bu sayfada WhatsApp ve Google Haritalar'a bağlantılar vardır; bu bağlantılara tıkladığınızda ilgili hizmetin kendi gizlilik koşulları geçerli olur. Sayfadaki harita ve yazı tipleri Google tarafından sunulur.</p>
+  <p>Bilgileriniz pazarlama amacıyla satılmaz veya paylaşılmaz. Bu sayfada WhatsApp ve Google Haritalar'a bağlantılar vardır; bu bağlantılara tıkladığınızda ilgili hizmetin kendi gizlilik koşulları geçerli olur. Site, yazı tipleri dahil tüm dosyalarını kendi sunucusundan yükler; sayfa açılırken üçüncü taraflara bilgi gönderilmez. Ayrıntı için <a href="cerez.html">Çerez Politikası</a>.</p>
 
   <h2>Haklarınız</h2>
   <p>6698 sayılı Kişisel Verilerin Korunması Kanunu'nun 11. maddesi uyarınca verilerinizin işlenip işlenmediğini öğrenme, düzeltilmesini veya silinmesini isteme gibi haklara sahipsiniz. Başvuru için yukarıdaki telefon numarasından veya dükkânımıza gelerek bize ulaşabilirsiniz.</p>
@@ -52,27 +51,12 @@
 <footer class="foot">
   <div class="wrap foot-in">
     <span>© <span id="yr"></span> <span data-shop="name"></span></span>
+    <a class="foot-link" href="cerez.html">Çerez Politikası</a>
     <a class="foot-link" href="index.html">Ana sayfa</a>
   </div>
 </footer>
 
 <script src="data.js"></script>
-<script>
-  (function () {
-    const S = window.SHOP, $ = s => document.querySelector(s);
-    document.querySelectorAll("[data-shop]").forEach(el => {
-      const k = el.dataset.shop;
-      el.textContent = k === "initial" ? S.name[0] : S[k];
-    });
-    document.querySelectorAll("[data-call]").forEach(a => a.href = "tel:" + S.phone.replace(/\s/g, ""));
-    $("#phoneLink").textContent = S.phone;
-    $("#yr").textContent = new Date().getFullYear();
-    $("#date").textContent = new Date().toLocaleDateString("tr-TR", { day: "numeric", month: "long", year: "numeric" });
-    const L = S.legal || {};
-    const info = [L.title, L.taxOffice && `${L.taxOffice} V.D.`, L.taxNo && `VKN: ${L.taxNo}`].filter(Boolean).join(", ");
-    $("#legalInfo").textContent = info ? ` (${info})` : "";
-    if (!(S.analytics && S.analytics.goatcounter)) $("#analyticsItem").remove();
-  })();
-</script>
+<script src="sayfa.js"></script>
 </body>
 </html>

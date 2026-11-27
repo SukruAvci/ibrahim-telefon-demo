@@ -33,13 +33,18 @@
   });
   $("#yr").textContent = new Date().getFullYear();
   document.querySelectorAll("[data-call]").forEach(a => a.href = "tel:" + S.phone.replace(/\s/g, ""));
-  document.querySelectorAll("[data-wa]").forEach(a => a.href = wa("Merhaba, bilgi almak istiyorum."));
+  // Her bölümün kendi hazır mesajı data-wa içinde; boşsa genel mesaj.
+  document.querySelectorAll("[data-wa]").forEach(a => {
+    a.href = wa(a.dataset.wa || "Merhaba, bilgi almak istiyorum.");
+    a.target = "_blank"; a.rel = "noopener noreferrer";
+  });
   document.querySelectorAll("[data-maps]").forEach(a => a.href = S.directionsUrl || S.mapsUrl);
-  $("#mapFrame").src = `https://www.google.com/maps?q=${S.lat},${S.lng}&z=17&output=embed`;
 
   // ---- Galeri ----
-  $("#gallery").innerHTML = GALLERY.map(g =>
-    `<figure><img src="${g.src}" alt="${g.alt}" loading="lazy"><figcaption>${g.cap}</figcaption></figure>`).join("");
+  // Fotoğraf yolu boşsa yerine boş alan çizilir (yalnızca dükkânın kendi fotoğrafları, assets/images/).
+  $("#gallery").innerHTML = GALLERY.map(g => g.src
+    ? `<figure><img src="${g.src}" alt="${g.alt}" loading="lazy"><figcaption>${g.cap}</figcaption></figure>`
+    : `<figure class="slot"><span>Fotoğraf eklenecek</span><figcaption>${g.cap}</figcaption></figure>`).join("");
 
   const score = S.rating && S.rating.score.toLocaleString("tr-TR", { minimumFractionDigits: 1 });
 
@@ -95,8 +100,9 @@
     `<strong>${dat(closes[0])} kadar açık</strong>`, contiguous ? `${days[openDays[0]]}–${days[openDays[openDays.length - 1]]}` : "Saatler aşağıda"]);
   fis.push(['<path d="M12 21s-6.5-5.6-6.5-11a6.5 6.5 0 0 1 13 0c0 5.4-6.5 11-6.5 11z"/><circle cx="12" cy="10" r="2.3"/>',
     "<strong>Adresinizden alalım</strong>",
-    `Ankara içi · <a href="${wa("Merhaba, cihazımı adresimden almanızı istiyorum. Semtim ve cihazım: ")}" target="_blank" rel="noopener">Adresimden alın</a>`]);
-  fis.push([ICONS.anakart, "<strong>Kart tamiri</strong>", "Mikroskop altında"]);
+    `Ankara içi · <a href="${wa("Merhaba, cihazımı adresimden almanızı istiyorum. Semtim ve cihazım: ")}" target="_blank" rel="noopener noreferrer">Adresimden alın</a>`]);
+  fis.push(['<path d="M12 3l7.5 3v5.5c0 4.6-3.2 8.3-7.5 9.5-4.3-1.2-7.5-4.9-7.5-9.5V6z"/><path d="M8.8 12l2.2 2.2 4.2-4.4"/>',
+    "<strong>Verileriniz silinmeden onarım</strong>", `Ekran, batarya, soket işlerinde · <a href="#sss-veri">Ayrıntı</a>`]);
   $("#heroFis").innerHTML = fis.map(([icon, head, sub]) => `<li>${svg(icon)}${head}<span>${sub}</span></li>`).join("");
 
   // ---- Chip yardımcıları ----
@@ -111,20 +117,22 @@
     const on = cs.find(c => c.getAttribute("aria-checked") === "true") || cs[0];
     cs.forEach(c => { c.tabIndex = c === on ? 0 : -1; });
   }
+  // selected bir dizi ise çipler onay kutusu gibi davranır (çoklu seçim, her çip ayrı sekme durağı).
   function chips(root, items, selected, onPick, extraCls = "") {
     root.innerHTML = "";
-    const group = root.closest('[role="radiogroup"]');
+    const multi = Array.isArray(selected);
+    const group = root.closest(multi ? '[role="group"]' : '[role="radiogroup"]');
     items.forEach(it => {
       const b = document.createElement("button");
       b.type = "button"; b.className = "chip " + extraCls;
-      b.setAttribute("role", "radio");
-      b.setAttribute("aria-checked", String(it.value === selected));
+      b.setAttribute("role", multi ? "checkbox" : "radio");
+      b.setAttribute("aria-checked", String(multi ? selected.includes(it.value) : it.value === selected));
       b.dataset.v = it.value;
       b.textContent = it.label;
       b.onclick = () => { const id = group && group.id; onPick(it.value); if (id) refocus(id, it.value); };
       root.appendChild(b);
     });
-    if (group) rove(group);
+    if (group && !multi) rove(group);
   }
   document.addEventListener("keydown", e => {
     const chip = e.target.closest && e.target.closest(".chip");
@@ -162,7 +170,10 @@
 
   const tierIdx = { pro: 0, mid: 1, eco: 2 };
   const brands = [...new Set(MODELS.map(m => m.brand))];
-  const st = { brand: null, model: null, repair: null };
+  const st = { brand: null, model: null, repairs: [] }; // repairs: seçilen arıza id'leri, REPAIRS sırasıyla
+  const toggleRepair = id => {
+    st.repairs = st.repairs.includes(id) ? st.repairs.filter(x => x !== id) : faults.filter(r => r.id === id || st.repairs.includes(r.id)).map(r => r.id);
+  };
 
   // Yeni çıkan adımı görünür alana getir; mobil alt çubuk payını CSS'teki scroll-padding-bottom sağlar.
   const smoothScroll = !matchMedia("(prefers-reduced-motion: reduce)").matches;
@@ -177,13 +188,13 @@
     if (!st.brand) mRoot.innerHTML = `<span class="hint">Önce marka seçin</span>`;
     else chips(mRoot, models.map(m => ({ label: m.name, value: m.name })), st.model, v => {
       st.model = v; renderEstimator();
-      if (!st.repair) reveal($("#repairChips")); // arıza zaten seçiliyse renderResult sonucu gösterir
+      if (!st.repairs.length) reveal($("#repairChips")); // arıza zaten seçiliyse renderResult sonucu gösterir
     });
 
     const rRoot = $("#repairChips");
-    const preset = REPAIRS.find(r => r.id === st.repair);
-    if (!st.model) rRoot.innerHTML = preset
-      ? `<span class="hint">Seçilen: <b>${preset.name}</b> · önce marka ve model seçin</span>`
+    const preset = faults.filter(r => st.repairs.includes(r.id));
+    if (!st.model) rRoot.innerHTML = preset.length
+      ? `<span class="hint">Seçilen: <b>${preset.map(r => r.name).join(", ")}</b> · önce marka ve model seçin</span>`
       : `<span class="hint">Sonra model seçin</span>`;
     else {
       rRoot.innerHTML = "";
@@ -194,51 +205,80 @@
         box.className = "chip-group";
         box.innerHTML = `<span class="chip-group-label">${label}</span><div class="chips"></div>`;
         rRoot.appendChild(box); // önce ekle: chips() radyo grubunu (#repairChips) bulabilsin
-        chips(box.lastChild, items.map(r => ({ label: r.name, value: r.id })), st.repair, v => { st.repair = v; renderEstimator(); });
+        chips(box.lastChild, items.map(r => ({ label: r.name, value: r.id })), st.repairs, v => { toggleRepair(v); renderEstimator(); });
       });
     }
 
     renderResult();
   }
 
+  // Bir ya da birden fazla arıza: her biri ayrı satır, fiyatı bilinenler toplanır, teşhis gerekenler ayrıca belirtilir.
   function renderResult() {
     const box = $("#result");
-    if (!st.model || !st.repair) { box.className = "result"; box.innerHTML = ""; return; }
-    reveal(box);
+    const reps = faults.filter(r => st.repairs.includes(r.id));
+    if (!st.model || !reps.length) { box.className = "result"; box.innerHTML = ""; return; }
+    // Yalnızca sonuç ilk kez açılınca kaydır; ikinci, üçüncü arıza seçilirken sayfa zıplamasın.
+    if (!box.classList.contains("on")) reveal(box);
     const model = MODELS.find(m => m.name === st.model && m.brand === st.brand);
-    const rep = REPAIRS.find(r => r.id === st.repair);
     const device = model.brand === "Diğer" ? model.name : `${model.brand} ${model.name}`;
-    const msg = `Merhaba, ${device} cihazımda "${rep.name}" konusunda fiyat ve süre öğrenmek istiyorum.`;
-    const meta = rep.mins ? `Tahmini süre: ${rep.mins} · ` : "";
-    box.className = "result on";
+    const names = reps.map(r => r.name);
+    const list = names.length === 1 ? `"${names[0]}"` : names.join(", ");
+    const many = reps.length > 1;
+    const msg = many
+      ? `Merhaba, ${device} cihazımda şu işler için fiyat ve süre öğrenmek istiyorum: ${list}.`
+      : `Merhaba, ${device} cihazımda ${list} konusunda fiyat ve süre öğrenmek istiyorum.`;
+    box.className = "result on" + (many ? " multi" : "");
+    const btn = (m, label) => `<a class="btn btn-accent" href="${wa(m)}" target="_blank" rel="noopener noreferrer">${label}</a>`;
     if (!model.tier) {
-      const ask = `Merhaba, ${model.brand} telefonumun modelini bilmiyorum. "${rep.name}" konusunda fiyat öğrenmek istiyorum.`;
+      const ask = `Merhaba, ${model.brand} telefonumun modelini bilmiyorum. ${many ? `Şu işler için fiyat öğrenmek istiyorum: ${list}.` : `${list} konusunda fiyat öğrenmek istiyorum.`}`;
       box.innerHTML = `
-        <div><div class="r-label">${model.brand} · ${rep.name}</div>
+        <div><div class="r-label">${model.brand} · ${names.join(" + ")}</div>
         <div class="r-price r-small">Modeli birlikte bulalım</div>
         <div class="r-meta">Model adı telefonun Ayarlar › Telefon hakkında bölümünde yazar. Bulamazsanız arka yüzünün fotoğrafını WhatsApp'tan gönderin.</div></div>
-        <a class="btn btn-accent" href="${wa(ask)}" target="_blank" rel="noopener">WhatsApp'tan yaz</a>`;
+        ${btn(ask, "WhatsApp'tan yaz")}`;
       return;
     }
-    const pr = prices(rep);
-    if (!pr) {
-      box.innerHTML = `
+    const rows = reps.map(r => {
+      const pr = prices(r);
+      const rg = pr && range(pr[tierIdx[model.tier]]);
+      return { r, rg, demo: isDemo(r), text: rg ? `${tl(rg[0])} – ${tl(rg[1])}` : r.diag ? "Önce teşhis" : "Fiyat için yazın" };
+    });
+    const priced = rows.filter(x => x.rg), open = rows.filter(x => !x.rg);
+    const demo = rows.some(x => x.demo);
+    const meta = `${S.warrantyMonths} ay işçilik garantisi (sıvı teması ve darbe hariç) · Onayınız olmadan işlem yapılmaz`;
+    const demoNote = demo ? "<br>Örnek rakamdır; dükkânın güncel fiyatı farklı olabilir." : "";
+
+    if (!many) {
+      const x = rows[0], rep = x.r;
+      const mins = rep.mins ? `Tahmini süre: ${rep.mins} · ` : "";
+      box.innerHTML = x.rg ? `
+        <div><div class="r-label">${device} · ${rep.name}${x.demo ? ' <span class="demo-tag">Örnek fiyat</span>' : ""}</div>
+        <div class="r-price">${x.text}</div>
+        <div class="r-meta">${mins}${meta}${demoNote}</div></div>
+        ${btn(msg, "WhatsApp'tan kesin fiyat al")}` : `
         <div><div class="r-label">${device} · ${rep.name}</div>
         <div class="r-price r-small">${rep.diag ? "Önce teşhis gerekir" : "Fiyatı hemen söyleyelim"}</div>
         <div class="r-meta">${rep.diag
           ? "Cihazı görmeden net fiyat vermek doğru olmaz. Bize yazın ya da getirin."
           : "Modeli ve sorunu iletin, fiyatı söyleyelim. Onayınız olmadan işlem yapılmaz."}</div></div>
-        <a class="btn btn-accent" href="${wa(msg)}" target="_blank" rel="noopener">WhatsApp'tan yaz</a>`;
+        ${btn(msg, "WhatsApp'tan yaz")}`;
       return;
     }
-    const mid = pr[tierIdx[model.tier]];
-    const [lo, hi] = range(mid);
-    const demo = isDemo(rep);
+
+    const sum = priced.reduce((a, x) => [a[0] + x.rg[0], a[1] + x.rg[1]], [0, 0]);
+    const head = priced.length
+      ? `<div class="r-price">${tl(sum[0])} – ${tl(sum[1])}${open.length ? '<span class="r-plus"> + teşhis</span>' : ""}</div>`
+      : `<div class="r-price r-small">Önce teşhis gerekir</div>`;
+    const why = open.length
+      ? `${open.map(x => x.r.name).join(", ")} için fiyat cihaz görülünce netleşir${priced.length ? "; toplam yalnızca fiyatı belli işleri kapsar" : ""}. `
+      : "";
     box.innerHTML = `
-      <div><div class="r-label">${device} · ${rep.name}${demo ? ' <span class="demo-tag">Örnek fiyat</span>' : ""}</div>
-      <div class="r-price">${tl(lo)} – ${tl(hi)}</div>
-      <div class="r-meta">${meta}${S.warrantyMonths} ay garanti · Onayınız olmadan işlem yapılmaz${demo ? "<br>Örnek rakamdır; dükkânın güncel fiyatı farklı olabilir." : ""}</div></div>
-      <a class="btn btn-accent" href="${wa(msg)}" target="_blank" rel="noopener">WhatsApp'tan kesin fiyat al</a>`;
+      <div class="r-body"><div class="r-label">${device} · ${reps.length} işlem${demo ? ' <span class="demo-tag">Örnek fiyat</span>' : ""}</div>
+      <ul class="r-lines">${rows.map(x => `<li><span>${x.r.name}</span><b>${x.text}</b></li>`).join("")}</ul>
+      <div class="r-label">${priced.length ? "Tahmini toplam" : ""}</div>
+      ${head}
+      <div class="r-meta">${why}Birden fazla iş birlikte yapılınca toplam değişebilir. ${meta}${demoNote}</div></div>
+      ${btn(msg, priced.length && !open.length ? "WhatsApp'tan kesin fiyat al" : "WhatsApp'tan yaz")}`;
   }
   renderEstimator();
 
@@ -247,104 +287,14 @@
     const card = e.target.closest("[data-repair]");
     if (!card) return;
     const r = REPAIRS.find(x => x.id === card.dataset.repair);
-    if (r.device) { st.brand = r.device.brand; st.model = r.device.model; st.repair = null; }
-    else st.repair = r.id;
+    if (r.device) { st.brand = r.device.brand; st.model = r.device.model; st.repairs = []; }
+    else if (!st.repairs.includes(r.id)) toggleRepair(r.id); // karttan gelen arıza seçilene eklenir
     renderEstimator();
     if (r.device) reveal($("#repairChips"));
   });
 
-  // ---- Alım · satım · aksesuar ----
-  $("#infoRow").innerHTML = [
-    ["Aradığınız model yok mu?", "Aradığınız modeli yazın, stokta olup olmadığını ve fiyatını söyleyelim.", "Merhaba, telefon almak istiyorum. Aradığım model: "],
-    ["Telefonunuzu mu satacaksınız?", "Modelini ve durumunu yazın, teklif verelim.", "Merhaba, telefonumu satmak istiyorum. Model ve durumu: "],
-    ["Aksesuar", "Şarj aleti, kablo ve diğer telefon aksesuarları. İhtiyacınızı yazın.", "Merhaba, aksesuar almak istiyorum. Aradığım ürün: "]
-  ].map(([t, p, m]) => `
-    <article class="card info">
-      <h3>${t}</h3>
-      <p>${p}</p>
-      <a class="btn btn-sm btn-accent" href="${wa(m)}" target="_blank" rel="noopener">WhatsApp'tan yaz</a>
-    </article>`).join("");
-
-  // Google E-Tablolar CSV'si: marka,model,hafiza,sinif,pil,fiyat,garanti,durum,foto,yenilenmis
-  function parseCsv(text) {
-    const rows = []; let row = [], cell = "", q = false;
-    for (let i = 0; i < text.length; i++) {
-      const c = text[i];
-      if (q) { if (c === '"' && text[i + 1] === '"') { cell += '"'; i++; } else if (c === '"') q = false; else cell += c; }
-      else if (c === '"') q = true;
-      else if (c === ",") { row.push(cell); cell = ""; }
-      else if (c === "\n" || c === "\r") { if (c === "\r" && text[i + 1] === "\n") i++; row.push(cell); rows.push(row); row = []; cell = ""; }
-      else cell += c;
-    }
-    if (cell || row.length) { row.push(cell); rows.push(row); }
-    const [head, ...body] = rows.filter(r => r.some(x => x.trim()));
-    const keys = head.map(h => h.trim().toLowerCase());
-    return body.map(r => Object.fromEntries(keys.map((k, i) => [k, (r[i] || "").trim()])));
-  }
-  const colors = ["#2f3e55", "#3b6b5a", "#4a3f63", "#6b3f4e", "#3d5a7a", "#5a6b3d"];
-  const fromRow = (r, i) => ({
-    brand: r.marka, name: r.model, storage: r.hafiza, grade: r.sinif || "A", battery: Number(r.pil) || "–",
-    price: Number(String(r.fiyat).replace(/\D/g, "")), warranty: Number(r.garanti) || S.warrantyMonths,
-    image: r.foto, color: colors[i % colors.length], refurb: /^(evet|e|1|true)$/i.test(r.yenilenmis)
-  });
-
-  async function loadStock() {
-    let list = PHONES.slice();
-    if (S.stockSheetUrl) {
-      try {
-        const res = await fetch(S.stockSheetUrl, { cache: "no-store" });
-        if (res.ok) list = parseCsv(await res.text())
-          .filter(r => r.marka && r.model && !/sat[ıi]ld[ıi]|yok/i.test(r.durum || ""))
-          .map(fromRow);
-      } catch (e) { /* tablo açılamazsa yerel listeye düşülür */ }
-    }
-    const sample = !list.length && window.SAMPLE_STOCK;
-    return { list: sample ? PHONES_SAMPLE : list, sample };
-  }
-
-  let stock = { list: [], sample: false }, fSel = "Tümü";
-  function renderPhones() {
-    const list = stock.list;
-    const fBrands = ["Tümü", ...new Set(list.map(p => p.brand))];
-    const filter = $("#phoneFilter");
-    if (fBrands.length > 2) chips(filter, fBrands.map(b => ({ label: b, value: b })), fSel, v => { fSel = v; renderPhones(); }, "chip-dark");
-    else filter.innerHTML = "";
-
-    $("#stockNote").textContent = !list.length ? ""
-      : stock.sample ? "Bu kartlar örnektir; güncel stok için bize yazın. Sınıflar: A+ sıfır gibi · A çok iyi · B hafif kullanım izli."
-      : "Pil sağlığı ve kozmetik sınıf her cihaz için yazılıdır. A+ sıfır gibi · A çok iyi · B hafif kullanım izli.";
-
-    if (!list.length) {
-      $("#phoneGrid").innerHTML = `<article class="card info"><h3>Güncel stok için bize yazın</h3><p>Elimizdeki telefonları ve fiyatlarını WhatsApp'tan hemen iletelim.</p><a class="btn btn-sm btn-accent" href="${wa("Merhaba, elinizdeki telefonların listesini öğrenmek istiyorum.")}" target="_blank" rel="noopener">WhatsApp'tan yaz</a></article>`;
-      return;
-    }
-    $("#phoneGrid").innerHTML = list.filter(p => fSel === "Tümü" || p.brand === fSel).map(p => {
-      const msg = `Merhaba, sitenizdeki ${p.brand} ${p.name} ${p.storage} (${p.grade}) cihaz hakkında bilgi almak istiyorum.`;
-      const art = p.image ? `<img src="${p.image}" alt="${p.brand} ${p.name}" loading="lazy">` : "<i></i>";
-      return `
-      <article class="card">
-        <div class="card-art" style="--c:${p.color || "#2f3e55"}">${art}<span class="grade g-${p.grade.replace("+", "p")}">${p.grade}</span></div>
-        <h3>${p.brand} ${p.name}</h3>
-        <p class="spec">${p.storage} · Pil %${p.battery} · ${p.warranty} ay garanti</p>
-        <div class="card-foot"><b class="price">${tl(p.price)}</b><a class="btn btn-sm btn-accent" href="${wa(msg)}" target="_blank" rel="noopener">Bilgi al</a></div>
-        ${stock.sample ? `<span class="ribbon ribbon-sample">Örnek</span>` : p.refurb ? `<span class="ribbon">Yenilenmiş ürün</span>` : ""}
-      </article>`;
-    }).join("");
-  }
-  loadStock().then(s => { stock = s; renderPhones(); });
-
-  // ---- Yorumlar ----
-  if (REVIEWS.length || S.rating) {
-    $("#yorumlar").hidden = false;
-    const link = S.reviewUrl || S.mapsUrl;
-    const head = S.rating
-      ? `<div class="rev-empty"><div><h2>Google'da <span class="stars">${score} ★</span> · ${S.rating.count} değerlendirme</h2></div><a class="btn btn-ink" href="${link}" target="_blank" rel="noopener">Yorumları gör</a></div>`
-      : `<h2>Çevreden duyduklarınız.</h2>`;
-    const list = REVIEWS.length
-      ? `<div class="rev">${REVIEWS.map(r => `<blockquote><p>${r.text}</p><footer>${"★".repeat(r.stars)} · ${r.name}</footer></blockquote>`).join("")}</div>`
-      : "";
-    $("#reviews").innerHTML = head + list;
-  }
+  // ---- Google yorumları: sitede yorum metni gösterilmez, işletmenin Google profiline yönlendirilir ----
+  document.querySelectorAll("[data-reviews]").forEach(a => a.href = S.reviewUrl || S.mapsUrl);
 
   // ---- SSS ----
   // {garanti} gibi yer tutucular data.js'teki değerden doldurulur; veri sorusu hesaplayıcıdan bağlantıyla açılır.
@@ -363,44 +313,5 @@
   const L = S.legal || {};
   const legalLine = [L.title, L.taxOffice && `${L.taxOffice} V.D.`, L.taxNo && `VKN: ${L.taxNo}`].filter(Boolean).join(" · ");
   if (legalLine) $("#legalLine").textContent = legalLine; else $("#legalLine").remove();
-
-  // ---- Yerel arama için yapılandırılmış veri (schema.org) ----
-  const dayEn = ["Sunday", "Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday"];
-  const byHours = {};
-  Object.entries(S.hours).forEach(([d, h]) => { if (h) (byHours[h.join("-")] = byHours[h.join("-")] || { opens: h[0], closes: h[1], dayOfWeek: [] }).dayOfWeek.push(dayEn[d]); });
-  const ld = {
-    "@context": "https://schema.org",
-    "@type": "MobilePhoneStore",
-    name: S.name,
-    url: new URL(".", location.href).href,
-    image: new URL("images/paylasim.jpg", location.href).href,
-    telephone: "+" + S.whatsapp,
-    address: { "@type": "PostalAddress", streetAddress: S.street, addressLocality: S.city, addressRegion: S.region, postalCode: S.postalCode, addressCountry: "TR" },
-    geo: { "@type": "GeoCoordinates", latitude: S.lat, longitude: S.lng },
-    openingHoursSpecification: Object.values(byHours).map(h => ({ "@type": "OpeningHoursSpecification", ...h })),
-    areaServed: { "@type": "AdministrativeArea", name: S.region },
-    hasMap: S.mapsUrl
-  };
-  const ldTag = document.createElement("script");
-  ldTag.type = "application/ld+json"; ldTag.textContent = JSON.stringify(ld);
-  document.head.appendChild(ldTag);
-
-  // ---- Tıklama ölçümü (GoatCounter, çerezsiz). Site kodu girilmediyse hiçbir şey yüklenmez. ----
-  const gc = S.analytics && S.analytics.goatcounter;
-  if (gc) {
-    const s = document.createElement("script");
-    s.async = true; s.src = "https://gc.zgo.at/count.js";
-    s.dataset.goatcounter = `https://${gc}.goatcounter.com/count`;
-    document.head.appendChild(s);
-  }
-  const clickName = a => {
-    const kind = a.getAttribute("href").startsWith("tel:") ? "ara" : /wa\.me/.test(a.href) ? "whatsapp" : a.hasAttribute("data-maps") ? "yol-tarifi" : null;
-    if (!kind) return null;
-    const where = a.closest(".top") ? "ust" : a.closest(".dock") ? "alt-cubuk" : (a.closest("section[id]") || {}).id || "sayfa";
-    return `${kind}/${where}`;
-  };
-  document.addEventListener("click", e => {
-    const a = e.target.closest("a[href]"), name = a && clickName(a);
-    if (name && window.goatcounter && window.goatcounter.count) window.goatcounter.count({ path: "tikla/" + name, title: name, event: true });
-  });
+  if (S.email) { $("#emailLink").href = "mailto:" + S.email; $("#emailLink").textContent = S.email; } else $("#emailLine").remove();
 })();

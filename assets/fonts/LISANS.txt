@@ -1,0 +1,10 @@
+Bu klasördeki yazı tipleri SIL Open Font License 1.1 (OFL) ile lisanslıdır.
+Siteyle birlikte ücretsiz olarak kullanılabilir ve dağıtılabilir; ayrı olarak satılamaz.
+
+- Bricolage Grotesque — Copyright The Bricolage Grotesque Project Authors
+  https://github.com/ateliertriay/bricolage
+- DM Sans — Copyright The DM Sans Project Authors
+  https://github.com/googlefonts/dm-fonts
+
+Lisans metni: https://openfontlicense.org/open-font-license-official-text/
+Dosyalar Google Fonts'tan (fonts.gstatic.com) 2026-11-27'de indirildi; latin ve latin-ext alt kümeleri (Türkçe karakterler dahil).

@@ -7,17 +7,16 @@ window.SHOP = {
   whatsapp: "905060517406", // başında + olmadan, ülke koduyla
   address: "Osmangazi Caddesi No:22/A, Ufuktepe, Keçiören / Ankara",
   street: "Osmangazi Caddesi No:22/A", city: "Keçiören", region: "Ankara", postalCode: "06280",
-  // Ticari bilgiler: doldurursanız sayfa altında ve gizlilik sayfasında görünür, boşsa hiç gösterilmez.
+  email: "", // YAYINDAN ÖNCE ZORUNLU: sayfa altında ve KVKK metninde görünür
+  // Ticari bilgiler: doldurursanız sayfa altında ve KVKK metninde görünür, boşsa gösterilmez.
+  // YAYINDAN ÖNCE ZORUNLU: title (ticari unvan, ör. "İbrahim ... - İbrahim Telefon").
   legal: { title: "", taxOffice: "", taxNo: "" },
-  // Tıklama ölçümü (çerezsiz, ücretsiz): goatcounter.com'da hesap açıp site kodunu buraya yazın. Boşsa ölçüm kapalıdır.
-  analytics: { goatcounter: "" },
   lat: 40.0089997, lng: 32.8573411, // Google Haritalar kaydından
   mapsUrl: "https://www.google.com/maps/search/?api=1&query=40.0089997,32.8573411",
   directionsUrl: "https://www.google.com/maps/dir/?api=1&destination=40.0089997,32.8573411",
-  // Stok listesini Google E-Tablolar'dan okumak için: Dosya > Paylaş > Web'de yayınla > CSV bağlantısını buraya yapıştırın.
-  // Sütunlar için stok-sablon.csv dosyasına bakın. Boşsa aşağıdaki PHONES listesi kullanılır.
-  stockSheetUrl: "",
-  reviewUrl: "", // Google "yorum yaz" bağlantısı; boşsa harita bağlantısı kullanılır
+  // İşletmenin Google Haritalar profili ("Google Yorumlarımızı İnceleyin" düğmesi). Google'da işletmeyi açıp
+  // "Paylaş > Bağlantıyı kopyala" ile alınan kesin bağlantıyı buraya yapıştırın. Şimdilik ad + adres araması.
+  reviewUrl: "https://www.google.com/maps/search/?api=1&query=Telefoncum%20Osmangazi%20Caddesi%2022%2FA%20Ke%C3%A7i%C3%B6ren%20Ankara",
   rating: { score: 5.0, count: 375 }, // Google kaydından; güncel değilse değiştirin
   warrantyMonths: 1, // yapılan tamirlere verilen garanti
   // 0 = Pazar ... 6 = Cumartesi; null = kapalı.
@@ -60,7 +59,7 @@ window.REPAIRS = [
   { id: "sarj",    name: "Şarj soketi değişimi",   hint: "Şarj almıyor, kablo oynuyor", group: "sik", mins: "", prices: null },
   { id: "anakart", name: "Anakart tamiri",         hint: "Açılmıyor, logoda takılıyor", group: "teshis", mins: "", prices: null, diag: true },
   { id: "su",      name: "Suya düşen, ıslanan cihaz", hint: "Su, çay ya da başka bir sıvı değdi", group: "teshis", mins: "", prices: null, diag: true },
-  { id: "yazilim", name: "Kayıt ve yazılım işleri", hint: "Donuyor, güncelleme ya da kayıt sorunu", group: "diger", mins: "", prices: null },
+  { id: "yazilim", name: "Yazılım işleri",         hint: "Donuyor, yavaşladı ya da güncelleme sorunu", group: "diger", mins: "", prices: null },
   { id: "guc",     name: "Güç tuşu tamiri",        hint: "Tuş basmıyor ya da takılı kaldı", group: "diger", mins: "", prices: null },
   { id: "ses",     name: "Hoparlör ve mikrofon",   hint: "Ses gelmiyor, karşı taraf duymuyor", group: "diger", mins: "", prices: null },
   { id: "tablet",  name: "Tablet tamiri",          hint: "Tablette ekran, batarya, şarj", device: { brand: "Diğer", model: "Tablet" } }
@@ -80,44 +79,22 @@ window.DEMO_TABLE = {
   tablet:  [2500, 2000, 1500]
 };
 
-// Satışa hazır telefonlar. Gerçek stoğu buraya (ya da Google E-Tablolar'a, yukarıya bakın) girin.
-// grade: A+ (sıfır gibi) · A (çok iyi) · B (hafif izli). refurb: true ise "Yenilenmiş ürün" etiketi basılır.
-// image: "images/iphone13.jpg" gibi bir fotoğraf yolu (boşsa çizim gösterilir).
-// Örnek kayıt:
-// { brand: "Apple", name: "iPhone 13", storage: "128 GB", grade: "A", battery: 91, price: 21500, warranty: 3, image: "", refurb: false }
-window.PHONES = [];
-
-// Gerçek stok girilene kadar vitrin düzenini göstermek için ÖRNEK kartlar.
-// Siteyi yayına almadan önce SAMPLE_STOCK = false yapın (stok girildiğinde zaten otomatik kapanır).
-window.SAMPLE_STOCK = true;
-window.PHONES_SAMPLE = [
-  { brand: "Apple",   name: "iPhone 13",     storage: "128 GB", grade: "A",  battery: 91, price: 21500, warranty: 3, color: "#2f3e55" },
-  { brand: "Apple",   name: "iPhone 12",     storage: "64 GB",  grade: "B",  battery: 86, price: 15900, warranty: 3, color: "#3b6b5a" },
-  { brand: "Apple",   name: "iPhone 14 Pro", storage: "256 GB", grade: "A+", battery: 94, price: 38900, warranty: 3, color: "#4a3f63" },
-  { brand: "Samsung", name: "Galaxy S22",    storage: "128 GB", grade: "A",  battery: 89, price: 16500, warranty: 3, color: "#6b3f4e" },
-  { brand: "Samsung", name: "Galaxy A54",    storage: "128 GB", grade: "A+", battery: 96, price: 12900, warranty: 3, color: "#3d5a7a" },
-  { brand: "Xiaomi",  name: "Redmi Note 12", storage: "128 GB", grade: "B",  battery: 85, price: 5900,  warranty: 3, color: "#5a6b3d" }
-];
-
-// Dükkândan kareler (images/ klasöründeki dosyalar). Yenisini eklemek için dosyayı klasöre atıp buraya satır yazın.
+// Dükkân fotoğrafları: YALNIZCA dükkânın kendisinin çektiği / Google işletme kaydına kendisinin eklediği fotoğraflar.
+// Dosyalar assets/images/ klasöründe (EXIF temizlenmiş WebP). src boş bırakılırsa yerinde "Fotoğraf eklenecek" alanı görünür.
+// İlk ekran fotoğrafı index.html içinde: assets/images/tezgah.webp
 window.GALLERY = [
-  { src: "images/dukkan-ic.jpg",         alt: "Dükkânın içi: raflarda telefon aksesuarları", cap: "Dükkânımız" },
-  { src: "images/anakart-mikroskop.jpg", alt: "Mikroskop altında bir telefon anakartı",        cap: "Anakart onarımı" },
-  { src: "images/arka-cam-hasari.jpg",   alt: "Arka camı kırılmış mavi iPhone",                cap: "Arka cam hasarı" },
-  { src: "images/raf-telefon.jpg",       alt: "Elde tutulan telefon, arkada ekran koruyucu rafları", cap: "Telefon ve aksesuar rafı" },
-  { src: "images/sarj-aletleri.jpg",     alt: "Yığın hâlinde şarj aletleri ve kablolar",       cap: "Şarj aletleri" }
+  { src: "assets/images/dukkan-ic.webp",         alt: "Dükkânın içi: raflarda telefon aksesuarları", cap: "Dükkânımız" },
+  { src: "assets/images/anakart-mikroskop.webp", alt: "Mikroskop altında bir telefon anakartı",        cap: "Anakart onarımı" },
+  { src: "assets/images/arka-cam-hasari.webp",   alt: "Arka camı kırılmış mavi bir telefon",           cap: "Arka cam hasarı" },
+  { src: "assets/images/raf-telefon.webp",       alt: "Elde tutulan telefon, arkada ekran koruyucu rafları", cap: "Telefon ve aksesuar rafı" },
+  { src: "assets/images/sarj-aletleri.webp",     alt: "Yığın hâlinde şarj aletleri ve kablolar",       cap: "Şarj aletleri" }
 ];
 
 window.FAQ = [
   ["Fiyat nasıl belirleniyor?", "Modelinize ve arızaya göre değişir. Modelinizi ve sorunu WhatsApp'tan yazın, fiyatı söyleyelim. Siz onaylamadan işleme başlamayız."],
   ["Tamir ne kadar sürer?", "Arızaya ve parçanın stokta olup olmadığına göre değişir. Cihazı gördükten sonra süreyi söyleriz."],
-  ["Garanti veriyor musunuz?", "Evet, yaptığımız tamirlere {garanti} ay garanti veriyoruz. Kapsamını işlemden önce söyleriz."],
+  ["Garanti veriyor musunuz?", "Evet, yaptığımız tamirlere {garanti} ay işçilik garantisi veriyoruz. Sıvı teması ve fiziksel darbeden kaynaklanan arızalar garanti kapsamı dışındadır. Kapsamı işlemden önce söyleriz."],
   ["Verilerim silinir mi?", "Ekran, batarya gibi işlemlerde verilere dokunulmaz. Yine de tamirden önce yedek almanızı öneririz; yazılım işlemlerinde bu gerekir."],
   ["Cihazımı adresimden alıyor musunuz?", "Ankara içinde adresinizden alıp tamirden sonra teslim ediyoruz. Ayrıntı için arayın ya da WhatsApp'tan yazın."],
-  ["Telefon alım satımı yapıyor musunuz?", "Evet, sıfır ve ikinci el telefon alım satımı yapıyoruz. Aradığınız modeli ya da satmak istediğinizi yazın, durumunu ve fiyatını konuşalım."]
-];
-
-// Gerçek müşteri yorumlarını buraya ekleyin (Google'dan izinle kopyalayın).
-window.REVIEWS = [
-  // { name: "Ayşe K.", text: "…", stars: 5 }
+  ["Telefon alım satımı ve takas yapıyor musunuz?", "Evet, sıfır ve ikinci el telefon alım satımı ve takas yapıyoruz. Aradığınız modeli ya da satmak, takas etmek istediğiniz telefonu WhatsApp'tan yazın, durumunu ve fiyatını konuşalım."]
 ];

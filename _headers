@@ -1,0 +1,8 @@
+# Güvenlik başlıkları (Cloudflare Pages / Netlify bu dosyayı okur; GitHub Pages okumaz).
+# Site sıfır çerezlidir ve dış kaynak yüklemez: her şey 'self'. Yeni bir dış kaynak eklemek KVKK/çerez kararını değiştirir.
+/*
+  Content-Security-Policy: default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data:; connect-src 'self'; frame-src 'none'; frame-ancestors 'none'; object-src 'none'; base-uri 'self'; form-action 'none'; upgrade-insecure-requests
+  X-Frame-Options: DENY
+  X-Content-Type-Options: nosniff
+  Referrer-Policy: strict-origin-when-cross-origin
+  Permissions-Policy: camera=(), microphone=(), geolocation=(), payment=()

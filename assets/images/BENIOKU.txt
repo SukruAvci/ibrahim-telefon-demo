@@ -1,0 +1,6 @@
+Dükkânın kendi çektiği ya da Google işletme kaydına kendisinin eklediği fotoğraflar bu klasörde durur.
+Müşterinin Google'a eklediği, internetten indirilen veya stok görsel kullanmayın.
+
+- Biçim: .webp tercih edilir (yoksa .jpg); uzun kenar ~1200 px yeterli.
+- Eklemeden önce konum (GPS) ve diğer EXIF bilgilerini silin.
+- İlk ekran fotoğrafı: index.html içinde assets/images/tezgah.webp. Galeri: data.js > GALLERY.
