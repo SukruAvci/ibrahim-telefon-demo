@@ -67,7 +67,7 @@ window.GALLERY = [
 window.FAQ = [
 ["Fiyat nasıl belirleniyor?", "Modelinize ve arızaya göre değişir. Modelinizi ve sorunu WhatsApp'tan yazın, fiyatı söyleyelim. Siz onaylamadan işleme başlamayız."],
 ["Tamir ne kadar sürer?", "Arızaya ve parçanın stokta olup olmadığına göre değişir. Cihazı gördükten sonra süreyi söyleriz."],
-["Garanti veriyor musunuz?", "Evet, yaptığımız tamirlere {garanti} ay işçilik garantisi veriyoruz. Sıvı teması ve fiziksel darbeden kaynaklanan arızalar garanti kapsamı dışındadır. Kapsamı işlemden önce söyleriz."],
+["Garanti veriyor musunuz?", "Evet, yaptığımız tamirlere {garanti} ay işçilik garantisi veriyoruz. Sıvı teması ve fiziksel darbeden kaynaklanan arızalar garanti kapsamı dışındadır. Kapsamı işlemden önce söyleriz. Bu garanti, 6502 sayılı Tüketicinin Korunması Hakkında Kanun'dan doğan yasal haklarınızı kısıtlamaz."],
 ["Verilerim silinir mi?", "Ekran, batarya gibi işlemlerde verilere dokunulmaz. Yine de tamirden önce yedek almanızı öneririz; yazılım işlemlerinde bu gerekir."],
 ["Cihazımı adresimden alıyor musunuz?", "Ankara içinde adresinizden alıp tamirden sonra teslim ediyoruz. Ayrıntı için arayın ya da WhatsApp'tan yazın."],
 ["Telefon alım satımı ve takas yapıyor musunuz?", "Evet, sıfır ve ikinci el telefon alım satımı ve takas yapıyoruz. Aradığınız modeli ya da satmak, takas etmek istediğiniz telefonu WhatsApp'tan yazın, durumunu ve fiyatını konuşalım."]

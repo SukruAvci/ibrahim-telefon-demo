@@ -15,6 +15,7 @@ const info = [L.title, L.taxOffice && `${L.taxOffice} V.D.`, L.taxNo && `VKN: ${
 const li = $("#legalInfo"); if (li) li.textContent = info ? ` (${info})` : "";
 const em = $("#emailLine");
 if (em) { if (S.email) { const a = $("#emailLink"); a.href = "mailto:" + S.email; a.textContent = S.email; } else em.remove(); }
+if (!S.email) document.querySelectorAll(".email-line-extra").forEach(el => el.remove());
 document.querySelectorAll("[data-rating]").forEach(el => {
 el.textContent = S.rating ? `${S.rating.score.toLocaleString("tr-TR", { minimumFractionDigits: 1 })} ★ (${S.rating.count} yorum)` : "puanınız";
 });
