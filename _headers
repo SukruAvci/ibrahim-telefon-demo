@@ -1,7 +1,10 @@
 # Güvenlik başlıkları (Cloudflare Pages / Netlify bu dosyayı okur; GitHub Pages okumaz).
 # Site sıfır çerezlidir ve dış kaynak yüklemez: her şey 'self'. Yeni bir dış kaynak eklemek KVKK/çerez kararını değiştirir.
+# style-src 'self': HTML'de style="..." ve <style> kullanılamaz; stiller .css dosyalarında olmalı.
+# HSTS "preload": hstspreload.org'a başvurulursa alan adı ve TÜM alt alan adları kalıcı olarak yalnızca HTTPS olur; geri almak aylar sürer.
 /*
-  Content-Security-Policy: default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data:; connect-src 'self'; frame-src 'none'; frame-ancestors 'none'; object-src 'none'; base-uri 'self'; form-action 'none'; upgrade-insecure-requests
+  Content-Security-Policy: default-src 'self'; img-src 'self' data:; style-src 'self'; script-src 'self'; frame-ancestors 'none'; base-uri 'self'; form-action 'none'
+  Strict-Transport-Security: max-age=31536000; includeSubDomains; preload
   X-Frame-Options: DENY
   X-Content-Type-Options: nosniff
   Referrer-Policy: strict-origin-when-cross-origin

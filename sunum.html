@@ -6,36 +6,15 @@
 <title>Web sitesi taslağı · İbrahim Telefon</title>
 <meta name="robots" content="noindex">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
 <link rel="stylesheet" href="style.css">
-<style>
-  .pitch{max-width:900px;padding-top:56px}
-  .pitch h1{font-size:clamp(2.1rem,5.6vw,3.6rem);margin-bottom:16px}
-  .pitch .lead{max-width:36em}
-  .pitch h2{margin-top:56px}
-  .pitch .cta-row{margin-top:22px}
-  .grid3{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:16px;margin-top:22px}
-  .pcard{background:var(--paper);border:1px solid var(--line);border-radius:var(--r);padding:20px}
-  .pcard h3{margin:12px 0 6px}
-  .pcard p{margin:0;color:var(--muted);font-size:.95rem}
-  .pcard .n{background:var(--accent);color:var(--accent-ink)}
-  .shot{display:block;width:100%;border-radius:var(--r);border:1.5px solid var(--ink);box-shadow:6px 6px 0 var(--ink);margin-top:28px}
-  .truth{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:16px;margin-top:22px}
-  .truth div{border-radius:var(--r);padding:18px 20px;font-size:.95rem}
-  .truth h3{margin-bottom:8px}
-  .truth ul{margin:0;padding-left:18px}
-  .t-real{background:#dff3e6}.t-demo{background:#fbe7dd}.t-ask{background:#ebe6d8}
-  .ask{background:var(--ink);color:var(--on-dark);border-radius:20px;padding:28px;margin-top:22px}
-  .ask h2{margin:0 0 12px;color:var(--on-dark)}
-  .ask ol{margin:0;padding-left:22px}
-  .ask li{margin:6px 0}
-  @media print{.top,.cta-row,.shot{display:none}.pitch{padding-top:0}.ask{background:none;color:#000;border:1px solid #000}.ask h2{color:#000}}
-</style>
+<link rel="stylesheet" href="sunum.css">
 </head>
 <body>
 <header class="top">
   <div class="wrap top-in">
     <a class="logo" href="index.html"><span class="logo-mark" data-shop="initial"></span><span data-shop="name"></span></a>
-    <a class="btn btn-accent btn-sm" href="index.html" style="margin-left:auto">Siteyi aç</a>
+    <a class="btn btn-accent btn-sm push" href="index.html">Siteyi aç</a>
   </div>
 </header>
 
@@ -88,7 +67,7 @@
     </ol>
   </div>
 
-  <p style="margin:0 0 56px"></p>
+  <p class="pitch-end"></p>
 </main>
 
 <script src="data.js"></script>
