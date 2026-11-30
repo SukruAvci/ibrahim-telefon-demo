@@ -57,6 +57,10 @@ guc:     [1200, 800, 500],
 ses:     [1200, 800, 500],
 tablet:  [2500, 2000, 1500]
 };
+window.HERO_PHOTOS = {
+ekran:   { src: "assets/images/arka-cam-hasari.webp",   alt: "Camı kırılmış, tamir tezgâhında bekleyen mavi bir telefon" },
+anakart: { src: "assets/images/anakart-mikroskop.webp", alt: "Mikroskop altında onarılan bir telefon anakartı" }
+};
 window.GALLERY = [
 { src: "assets/images/dukkan-ic.webp",         alt: "Dükkânın içi: raflarda telefon aksesuarları", cap: "Dükkânımız" },
 { src: "assets/images/anakart-mikroskop.webp", alt: "Mikroskop altında bir telefon anakartı",        cap: "Anakart onarımı" },

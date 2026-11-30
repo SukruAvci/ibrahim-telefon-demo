@@ -85,6 +85,31 @@ fis.push(['<path d="M12 21s-6.5-5.6-6.5-11a6.5 6.5 0 0 1 13 0c0 5.4-6.5 11-6.5 1
 fis.push(['<path d="M12 3l7.5 3v5.5c0 4.6-3.2 8.3-7.5 9.5-4.3-1.2-7.5-4.9-7.5-9.5V6z"/><path d="M8.8 12l2.2 2.2 4.2-4.4"/>',
 "<strong>Verileriniz silinmeden onarım</strong>", `Ekran, batarya, soket işlerinde · <a href="#sss-veri">Ayrıntı</a>`]);
 $("#heroFis").innerHTML = fis.map(([icon, head, sub]) => `<li>${svg(icon)}${head}<span>${sub}</span></li>`).join("");
+const heroImg = $(".hero-photo"), heroTags = document.querySelectorAll(".hero-art [data-photo]");
+if (heroImg && window.HERO_PHOTOS) {
+const base = { src: heroImg.getAttribute("src"), alt: heroImg.alt };
+const still = matchMedia("(prefers-reduced-motion: reduce)").matches;
+let turn = 0;
+const show = async p => {
+const my = ++turn, im = new Image();
+im.src = p.src;
+try { await im.decode(); } catch (e) { /* çözülemezse yine de değiştir */ }
+if (my !== turn) return; // bu arada başka etikete basıldı
+if (!still) { heroImg.classList.add("is-fading"); await new Promise(r => setTimeout(r, 200)); if (my !== turn) return; }
+heroImg.src = p.src; heroImg.alt = p.alt;
+heroImg.classList.remove("is-fading");
+};
+heroTags.forEach(btn => {
+const p = HERO_PHOTOS[btn.dataset.photo];
+if (!p || !p.src) { btn.disabled = true; return; }
+btn.addEventListener("click", () => {
+const on = btn.getAttribute("aria-pressed") !== "true";
+heroTags.forEach(b => b.setAttribute("aria-pressed", "false"));
+btn.setAttribute("aria-pressed", String(on));
+show(on ? p : base);
+});
+});
+}
 function refocus(groupId, value) {
 const again = [...document.querySelectorAll(`#${groupId} .chip`)].find(c => c.dataset.v === value);
 if (again) again.focus({ preventScroll: true });
