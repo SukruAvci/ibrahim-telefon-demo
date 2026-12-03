@@ -1,11 +1,22 @@
 # Güvenlik başlıkları (Cloudflare Pages / Netlify bu dosyayı okur; GitHub Pages okumaz).
-# Site sıfır çerezlidir ve dış kaynak yüklemez: her şey 'self'. Yeni bir dış kaynak eklemek KVKK/çerez kararını değiştirir.
+# Kendi dosyalarımız dışında yalnızca iki dış kaynağa izin var:
+#   - Cloudflare Turnstile (challenges.cloudflare.com): yalnızca durum.html'de, sorgulama formunun bot korumasıdır.
+#   - Google Ads (googletagmanager / googleadservices / google.com): yalnızca site-config.json'da Ads ID doluysa VE
+#     ziyaretçi çerez bandında "Kabul et" derse yüklenir (config.js). Aksi hâlde hiçbir Google betiği yüklenmez.
+# Yeni bir dış kaynak eklemek KVKK/çerez kararını değiştirir; önce Çerez Politikası ve KVKK metni güncellenmeli.
 # style-src 'self': HTML'de style="..." ve <style> kullanılamaz; stiller .css dosyalarında olmalı.
 # HSTS "preload": hstspreload.org'a başvurulursa alan adı ve TÜM alt alan adları kalıcı olarak yalnızca HTTPS olur; geri almak aylar sürer.
 /*
-  Content-Security-Policy: default-src 'self'; img-src 'self' data:; style-src 'self'; script-src 'self'; frame-ancestors 'none'; base-uri 'self'; form-action 'none'
+  Content-Security-Policy: default-src 'self'; img-src 'self' data: https://www.googletagmanager.com https://www.googleadservices.com https://www.google.com https://google.com; style-src 'self'; script-src 'self' https://challenges.cloudflare.com https://www.googletagmanager.com https://www.googleadservices.com; connect-src 'self' https://www.googletagmanager.com https://www.googleadservices.com https://www.google.com https://google.com; frame-src https://challenges.cloudflare.com https://www.googletagmanager.com; frame-ancestors 'none'; base-uri 'self'; form-action 'none'
   Strict-Transport-Security: max-age=31536000; includeSubDomains; preload
   X-Frame-Options: DENY
   X-Content-Type-Options: nosniff
   Referrer-Policy: strict-origin-when-cross-origin
   Permissions-Policy: camera=(), microphone=(), geolocation=(), payment=()
+
+# Servis paneli ve yönetim API'si: Cloudflare Access ile korunur; tarayıcı ve ara sunucular saklamasın.
+/servis-panel*
+  Cache-Control: no-store
+  X-Robots-Tag: noindex, nofollow
+/qr-kart.html
+  X-Robots-Tag: noindex, nofollow

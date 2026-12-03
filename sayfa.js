@@ -1,10 +1,10 @@
-(function () {
-const S = window.SHOP, $ = s => document.querySelector(s);
+window.SITE.then(function (S) {
+const $ = s => document.querySelector(s);
 document.querySelectorAll("[data-shop]").forEach(el => {
 const k = el.dataset.shop;
 el.textContent = k === "initial" ? S.name[0] : S[k];
 });
-document.querySelectorAll("[data-call]").forEach(a => a.href = "tel:+90" + S.phone.replace(/\D/g, "").replace(/^0/, ""));
+document.querySelectorAll("[data-call]").forEach(a => a.href = S.telHref);
 document.querySelectorAll("[data-wa]").forEach(a => {
 a.href = `https://wa.me/${S.whatsapp}?text=${encodeURIComponent(a.dataset.wa || "Merhaba, bilgi almak istiyorum.")}`;
 a.target = "_blank"; a.rel = "noopener noreferrer";
@@ -19,4 +19,4 @@ if (!S.email) document.querySelectorAll(".email-line-extra").forEach(el => el.re
 document.querySelectorAll("[data-rating]").forEach(el => {
 el.textContent = S.rating ? `${S.rating.score.toLocaleString("tr-TR", { minimumFractionDigits: 1 })} ★ (${S.rating.count} yorum)` : "puanınız";
 });
-})();
+});

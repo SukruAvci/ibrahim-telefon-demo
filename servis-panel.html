@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Servis paneli · İbrahim Telefon</title>
+<!-- Yalnızca dükkân sahibi. Cloudflare Zero Trust Access ile korunur (/servis-panel* ve /api/admin/*). Sitede bağlantısı yok. -->
+<meta name="robots" content="noindex, nofollow">
+<meta name="referrer" content="no-referrer">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="style.css?v=9a79a60c">
+</head>
+<body class="panel">
+<header class="top">
+  <div class="wrap top-in">
+    <span class="logo"><span class="logo-mark" data-shop="initial"></span><span>Servis paneli</span></span>
+  </div>
+</header>
+
+<main class="wrap panel-main">
+  <details class="panel-yeni" id="yeniKutu" open>
+    <summary>Yeni kayıt</summary>
+    <form id="yeniForm" class="panel-form" novalidate>
+      <label>Müşteri adı soyadı<input name="customer_name" required maxlength="80" autocomplete="off"></label>
+      <label>Telefonun son 4 hanesi<input name="phone_last4" required inputmode="numeric" pattern="[0-9]{4}" maxlength="4" autocomplete="off"></label>
+      <label>Cihaz modeli<input name="device_model" required maxlength="80" autocomplete="off" placeholder="ör. iPhone 13"></label>
+      <label>Arıza<input name="issue_summary" maxlength="300" autocomplete="off" placeholder="ör. Ekran kırık, dokunmatik çalışmıyor"></label>
+      <label>Müşteriye not (sorgulamada görünür)<input name="estimated_note" maxlength="300" autocomplete="off" placeholder="ör. Parça yarın gelecek, tahmini 1.500 ₺"></label>
+      <label>Fiş no (boş bırakın, otomatik verilsin)<input name="ticket_code" maxlength="20" autocomplete="off" autocapitalize="characters"></label>
+      <button class="btn btn-accent" type="submit">Kaydet</button>
+      <p class="panel-hata" role="alert"></p>
+    </form>
+    <div class="panel-mesaj" id="mesajKutu" hidden>
+      <p><b>Kayıt açıldı.</b> Müşteriye iletin:</p>
+      <p class="panel-metin" id="mesajMetin"></p>
+      <div class="cta-row">
+        <a class="btn btn-accent btn-sm" id="mesajWa" href="#" target="_blank" rel="noopener noreferrer">WhatsApp'ta paylaş</a>
+        <button class="btn btn-line btn-sm" type="button" id="mesajKopya">Metni kopyala</button>
+      </div>
+    </div>
+  </details>
+
+  <div class="panel-ara">
+    <label><span class="sr-only">Kayıt ara</span><input type="search" id="ara" placeholder="Ara: fiş no, ad, model, son 4 hane" autocomplete="off"></label>
+    <button class="btn btn-line btn-sm" type="button" id="yenile">Yenile</button>
+  </div>
+  <p class="panel-hata" id="listeHata" role="alert"></p>
+  <ul class="panel-liste" id="liste" aria-live="polite"></ul>
+</main>
+
+<script src="config.js?v=1353dae2"></script>
+<script src="panel.js?v=c3bf61f9"></script>
+</body>
+</html>

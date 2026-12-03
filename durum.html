@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Cihaz Durumu Sorgula · İbrahim Telefon</title>
+<meta name="description" content="Tamire bıraktığınız cihazın durumunu fiş numarası ve telefonunuzun son 4 hanesiyle öğrenin.">
+<meta name="robots" content="noindex">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="stylesheet" href="style.css?v=9a79a60c">
+</head>
+<body>
+<header class="top">
+  <div class="wrap top-in">
+    <a class="logo" href="index.html"><span class="logo-mark" data-shop="initial"></span><span data-shop="name"></span></a>
+    <a class="btn btn-ink btn-sm push" data-call href="#">Ara</a>
+  </div>
+</header>
+
+<main class="wrap doc durum">
+  <a class="back" href="index.html">← Ana sayfaya dön</a>
+  <h1>Cihaz Durumu Sorgula</h1>
+  <p class="lead">Cihazınızı teslim ederken verdiğimiz <b>fiş numarasını</b> ve <b>telefonunuzun son 4 hanesini</b> yazın.</p>
+
+  <form class="durum-form" id="durumForm" novalidate>
+    <label>Fiş numarası
+      <input id="fis" name="fis" required autocomplete="off" autocapitalize="characters" spellcheck="false" maxlength="20" placeholder="ör. IT-7K3QF">
+    </label>
+    <label>Telefonunuzun son 4 hanesi
+      <input id="son4" name="son4" required inputmode="numeric" pattern="[0-9]{4}" maxlength="4" autocomplete="off" placeholder="4 rakam">
+    </label>
+    <div class="ts" id="ts"></div>
+    <button class="btn btn-accent" type="submit" id="durumBtn">Durumu göster</button>
+    <p class="durum-hata" id="durumHata" role="alert"></p>
+  </form>
+
+  <section class="durum-sonuc" id="durumSonuc" aria-live="polite" hidden></section>
+
+  <div class="pl-ask durum-yok" id="durumYok" hidden>
+    <div><h3>Durumu WhatsApp'tan soralım</h3>
+    <p class="muted">Fiş numaranızı yazın, cihazınızın son durumunu hemen söyleyelim.</p></div>
+    <a class="btn btn-accent" data-wa="Merhaba, tamirdeki cihazımın durumunu öğrenmek istiyorum. Fiş numaram: " href="#" target="_blank" rel="noopener noreferrer">WhatsApp'tan sor</a>
+  </div>
+
+  <p class="note">Bu sorgulamada adınız kısaltılmış gösterilir; telefon numaranız gösterilmez. Kötüye kullanıma karşı Cloudflare Turnstile güvenlik doğrulaması kullanılır. Ayrıntı: <a href="gizlilik.html">KVKK Aydınlatma Metni</a>.</p>
+</main>
+
+<footer class="foot">
+  <div class="wrap foot-in">
+    <span>© <span id="yr"></span> <span data-shop="name"></span></span>
+    <a class="foot-link" href="gizlilik.html">KVKK Aydınlatma Metni</a>
+    <a class="foot-link" href="cerez.html">Çerez Politikası</a>
+    <button type="button" class="foot-link link-btn" data-cookie-prefs hidden>Çerez Tercihlerini Yönet</button>
+  </div>
+</footer>
+
+<script src="config.js?v=1353dae2"></script>
+<script src="sayfa.js?v=55ceff7d"></script>
+<script src="durum.js?v=016f1c5f"></script>
+</body>
+</html>

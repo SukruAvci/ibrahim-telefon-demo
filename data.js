@@ -1,24 +1,3 @@
-window.SHOP = {
-name: "İbrahim Telefon",
-district: "Ufuktepe, Keçiören",
-phone: "0506 051 74 06",
-whatsapp: "905060517406", // başında + olmadan, ülke koduyla
-address: "Osmangazi Caddesi No:22/A, Ufuktepe, Keçiören / Ankara",
-street: "Osmangazi Caddesi No:22/A", city: "Keçiören", region: "Ankara", postalCode: "06280",
-email: "", // YAYINDAN ÖNCE ZORUNLU: sayfa altında ve KVKK metninde görünür
-legal: { title: "", taxOffice: "", taxNo: "" },
-lat: 40.0089997, lng: 32.8573411, // Google Haritalar kaydından
-mapsUrl: "https://www.google.com/maps/search/?api=1&query=40.0089997,32.8573411",
-directionsUrl: "https://www.google.com/maps/dir/?api=1&destination=40.0089997,32.8573411",
-reviewUrl: "https://www.google.com/maps/search/?api=1&query=Telefoncum%20Osmangazi%20Caddesi%2022%2FA%20Ke%C3%A7i%C3%B6ren%20Ankara",
-rating: { score: 5.0, count: 375 }, // Google kaydından; güncel değilse değiştirin
-warrantyMonths: 1, // yapılan tamirlere verilen garanti
-hours: {
-0: null,
-1: ["09:30", "23:00"], 2: ["09:30", "23:00"], 3: ["09:30", "23:00"],
-4: ["09:30", "23:00"], 5: ["09:30", "23:00"], 6: ["10:00", "23:00"]
-}
-};
 window.MODELS = [
 { brand: "Apple", name: "iPhone 15 serisi", tier: "pro" },
 { brand: "Apple", name: "iPhone 14 serisi", tier: "pro" },

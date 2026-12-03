@@ -1,0 +1,46 @@
+{
+  "_okuyun": "Dükkân bilgilerinin TEK yeri. Rutin güncellemeler (telefon, saat, adres, duyuru, Google Ads) yalnızca bu dosyadan yapılır. Değiştirdikten sonra 'node .claude/yayin.js' çalıştırın; JSON-LD (Google için işletme bilgisi) da buradan üretilir. Fiyatlar, arızalar, SSS ve fotoğraflar data.js'tedir.",
+
+  "name": "İbrahim Telefon",
+  "district": "Ufuktepe, Keçiören",
+  "siteUrl": "https://ALAN-ADI.com/",
+
+  "phone": "0506 051 74 06",
+  "whatsapp": "905060517406",
+  "email": "",
+
+  "address": "Osmangazi Caddesi No:22/A, Ufuktepe, Keçiören / Ankara",
+  "street": "Osmangazi Caddesi No:22/A",
+  "neighborhood": "Ufuktepe",
+  "city": "Keçiören",
+  "region": "Ankara",
+  "postalCode": "06280",
+  "lat": 40.0089997,
+  "lng": 32.8573411,
+  "mapsUrl": "https://www.google.com/maps/search/?api=1&query=40.0089997,32.8573411",
+  "directionsUrl": "https://www.google.com/maps/dir/?api=1&destination=40.0089997,32.8573411",
+  "reviewUrl": "https://www.google.com/maps/search/?api=1&query=Telefoncum%20Osmangazi%20Caddesi%2022%2FA%20Ke%C3%A7i%C3%B6ren%20Ankara",
+
+  "hours": {
+    "pazartesi": ["09:30", "23:00"],
+    "sali": ["09:30", "23:00"],
+    "carsamba": ["09:30", "23:00"],
+    "persembe": ["09:30", "23:00"],
+    "cuma": ["09:30", "23:00"],
+    "cumartesi": ["10:00", "23:00"],
+    "pazar": null
+  },
+
+  "legal": { "title": "", "taxOffice": "", "taxNo": "" },
+  "rating": { "score": 5.0, "count": 375 },
+  "warrantyMonths": 1,
+
+  "announcement": { "enabled": false, "text": "" },
+
+  "googleAds": {
+    "id": "",
+    "conversions": { "call": "", "whatsapp": "" }
+  },
+
+  "turnstileSiteKey": ""
+}

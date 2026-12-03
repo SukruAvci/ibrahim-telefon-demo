@@ -23,8 +23,10 @@
 <meta property="og:image:alt" content="İbrahim Telefon dükkânının içi ve telefon numarası">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="preload" href="assets/fonts/bricolage-latin.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="style.css?v=22410de0">
-<!-- Yerel arama için işletme bilgisi (schema.org). data.js'te adres, telefon veya saat değişirse burayı da güncelleyin. -->
+<link rel="preload" href="data/site-config.json?v=dbf12dc9" as="fetch" crossorigin>
+<link rel="stylesheet" href="style.css?v=9a79a60c">
+<!-- Yerel arama için işletme bilgisi (schema.org). Ad, telefon, adres, konum ve saatler yayında data/site-config.json'dan
+     yeniden üretilir (node .claude/yayin.js); burayı elle güncellemek gerekmez. Açıklama ve görsel buradan alınır. -->
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -34,13 +36,43 @@
   "url": "https://sukruavci.github.io/ibrahim-telefon-demo/",
   "image": "https://sukruavci.github.io/ibrahim-telefon-demo/assets/images/paylasim.jpg",
   "telephone": "+905060517406",
-  "address": { "@type": "PostalAddress", "streetAddress": "Osmangazi Caddesi No:22/A, Ufuktepe", "addressLocality": "Keçiören", "addressRegion": "Ankara", "postalCode": "06280", "addressCountry": "TR" },
-  "geo": { "@type": "GeoCoordinates", "latitude": 40.0089997, "longitude": 32.8573411 },
+  "address": {
+    "@type": "PostalAddress",
+    "streetAddress": "Osmangazi Caddesi No:22/A, Ufuktepe",
+    "addressLocality": "Keçiören",
+    "addressRegion": "Ankara",
+    "postalCode": "06280",
+    "addressCountry": "TR"
+  },
+  "geo": {
+    "@type": "GeoCoordinates",
+    "latitude": 40.0089997,
+    "longitude": 32.8573411
+  },
   "openingHoursSpecification": [
-    { "@type": "OpeningHoursSpecification", "dayOfWeek": ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday"], "opens": "09:30", "closes": "23:00" },
-    { "@type": "OpeningHoursSpecification", "dayOfWeek": "Saturday", "opens": "10:00", "closes": "23:00" }
+    {
+      "@type": "OpeningHoursSpecification",
+      "dayOfWeek": [
+        "Monday",
+        "Tuesday",
+        "Wednesday",
+        "Thursday",
+        "Friday"
+      ],
+      "opens": "09:30",
+      "closes": "23:00"
+    },
+    {
+      "@type": "OpeningHoursSpecification",
+      "dayOfWeek": "Saturday",
+      "opens": "10:00",
+      "closes": "23:00"
+    }
   ],
-  "areaServed": { "@type": "City", "name": "Ankara" },
+  "areaServed": {
+    "@type": "City",
+    "name": "Ankara"
+  },
   "hasMap": "https://www.google.com/maps/search/?api=1&query=40.0089997,32.8573411"
 }
 </script>
@@ -110,6 +142,12 @@
         <div class="result" id="result" aria-live="polite"></div>
       </div>
     </div>
+  </section>
+
+  <section class="wrap sec" id="fiyat-listesi" aria-labelledby="plTitle">
+    <h2 id="plTitle">Tahmini Tamir Fiyat &amp; Süre Listesi</h2>
+    <div id="plBox" aria-live="polite"><p class="muted">Fiyat listesi yükleniyor…</p></div>
+    <p class="pl-note">Fiyatlar tahmini olup güncel parça durumuna göre WhatsApp'tan teyit edilir; işlemler A Kalite yedek parça veya isteğe göre muadil/çıkma seçenekleriyle yapılır.</p>
   </section>
 
   <section class="wrap sec" id="hizmetler">
@@ -190,8 +228,10 @@
       <span id="emailLine">E-posta: <a id="emailLink" href="#"></a></span>
     </div>
     <div class="foot-col">
+      <a class="foot-link" href="durum.html">Cihaz Durumu Sorgula</a>
       <a class="foot-link" href="gizlilik.html">KVKK Aydınlatma Metni</a>
       <a class="foot-link" href="cerez.html">Çerez Politikası</a>
+      <button type="button" class="foot-link link-btn" data-cookie-prefs hidden>Çerez Tercihlerini Yönet</button>
     </div>
     <p class="foot-note muted">Bağımsız özel teknik servistir; sitede adı geçen telefon markalarının resmi temsilcisi değildir. Marka adları yalnızca hangi cihazlara hizmet verildiğini belirtmek için kullanılır. Fiyatlar cihaz görüldükten sonra netleşir. © <span id="yr"></span></p>
   </div>
@@ -203,7 +243,9 @@
   <a data-maps href="#" target="_blank" rel="noopener noreferrer">Yol tarifi</a>
 </nav>
 
-<script src="data.js?v=5081461d"></script>
-<script src="app.js?v=abfc2f59"></script>
+<script src="data.js?v=898001f9"></script>
+<script src="config.js?v=1353dae2"></script>
+<script src="app.js?v=94122bd7"></script>
+<script src="fiyat-listesi.js?v=aaea94f6"></script>
 </body>
 </html>

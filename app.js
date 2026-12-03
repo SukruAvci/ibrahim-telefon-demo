@@ -1,5 +1,4 @@
-(function () {
-const S = window.SHOP;
+window.SITE.then(function (S) {
 const $ = (s, r = document) => r.querySelector(s);
 const tl = n => n.toLocaleString("tr-TR") + " ₺";
 const wa = msg => `https://wa.me/${S.whatsapp}?text=${encodeURIComponent(msg)}`;
@@ -26,7 +25,7 @@ const k = el.dataset.shop;
 el.textContent = k === "warranty" ? S.warrantyMonths : k === "initial" ? S.name[0] : S[k];
 });
 $("#yr").textContent = new Date().getFullYear();
-document.querySelectorAll("[data-call]").forEach(a => a.href = "tel:+90" + S.phone.replace(/\D/g, "").replace(/^0/, ""));
+document.querySelectorAll("[data-call]").forEach(a => a.href = S.telHref);
 document.querySelectorAll("[data-wa]").forEach(a => {
 a.href = wa(a.dataset.wa || "Merhaba, bilgi almak istiyorum.");
 a.target = "_blank"; a.rel = "noopener noreferrer";
@@ -290,4 +289,4 @@ const L = S.legal || {};
 const legalLine = [L.title, L.taxOffice && `${L.taxOffice} V.D.`, L.taxNo && `VKN: ${L.taxNo}`].filter(Boolean).join(" · ");
 if (legalLine) $("#legalLine").textContent = legalLine; else $("#legalLine").remove();
 if (S.email) { $("#emailLink").href = "mailto:" + S.email; $("#emailLink").textContent = S.email; } else $("#emailLine").remove();
-})();
+});

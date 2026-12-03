@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>QR masa kartı · İbrahim Telefon</title>
+<!-- Yalnızca baskı / PDF için. Arama motorlarına kapalı, sitede bağlantısı yok. -->
+<meta name="robots" content="noindex, nofollow">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="qr-kart.css?v=645c6378">
+</head>
+<body>
+
+<div class="arac" role="toolbar" aria-label="Baskı ayarları">
+  <span class="arac-grup" role="group" aria-label="Kâğıt boyutu">
+    <button type="button" data-boyut="a6" aria-pressed="true">A6 (10,5 × 14,8 cm)</button>
+    <button type="button" data-boyut="a5" aria-pressed="false">A5 (14,8 × 21 cm)</button>
+  </span>
+  <button type="button" class="yazdir" id="yazdir">Yazdır / PDF kaydet</button>
+  <p>Yazdırma penceresinde <b>Kenar boşlukları: Yok</b> ve <b>Arka plan grafikleri</b> seçin. QR'ı baskıdan sonra bir telefonla okutup deneyin.</p>
+  <p class="adres-not" id="hedef"></p>
+</div>
+
+<main class="kart a6" id="kart">
+  <div class="kart-ust">
+    <span class="logo-mark" data-shop="initial"></span>
+    <span class="kart-ad" data-shop="name"></span>
+  </div>
+  <h1>Telefonunuz mu bozuldu?</h1>
+  <p class="kart-alt">Kamerayla okutun: tahmini fiyatı görün, WhatsApp'tan yazın.</p>
+  <div class="qr" id="qr"></div>
+  <p class="kart-url" id="kartUrl"></p>
+  <p class="kart-bilgi"><span data-shop="phone"></span><br><span data-shop="address"></span></p>
+</main>
+
+<script src="config.js?v=1353dae2"></script>
+<script src="qr.js?v=7a5540b2"></script>
+<script src="qr-kart.js?v=13a4db10"></script>
+</body>
+</html>
