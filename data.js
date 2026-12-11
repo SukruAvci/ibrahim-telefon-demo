@@ -1,41 +1,36 @@
 window.MODELS = [
-{ brand: "Apple", name: "iPhone 15 serisi", tier: "pro" },
-{ brand: "Apple", name: "iPhone 14 serisi", tier: "pro" },
-{ brand: "Apple", name: "iPhone 13 serisi", tier: "mid" },
-{ brand: "Apple", name: "iPhone 12 serisi", tier: "mid" },
-{ brand: "Apple", name: "iPhone 11 ve eski", tier: "eco" },
-{ brand: "Apple", name: "Modelimi bilmiyorum", tier: null },
-{ brand: "Samsung", name: "Galaxy S serisi", tier: "pro" },
-{ brand: "Samsung", name: "Galaxy A serisi", tier: "mid" },
-{ brand: "Samsung", name: "Galaxy M / diğer", tier: "eco" },
-{ brand: "Samsung", name: "Modelimi bilmiyorum", tier: null },
-{ brand: "Xiaomi", name: "Xiaomi / Mi serisi", tier: "mid" },
-{ brand: "Xiaomi", name: "Redmi serisi", tier: "eco" },
-{ brand: "Xiaomi", name: "Modelimi bilmiyorum", tier: null },
-{ brand: "Diğer", name: "Diğer telefon", tier: "eco" },
-{ brand: "Diğer", name: "Tablet", tier: "eco" }
+{ brand: "Apple", name: "iPhone 17 serisi" },
+{ brand: "Apple", name: "iPhone 16 serisi" },
+{ brand: "Apple", name: "iPhone 15 serisi" },
+{ brand: "Apple", name: "iPhone 14 serisi" },
+{ brand: "Apple", name: "iPhone 13 serisi" },
+{ brand: "Apple", name: "iPhone 12 serisi" },
+{ brand: "Apple", name: "iPhone 11 ve eski" },
+{ brand: "Apple", name: "Modelimi bilmiyorum", unknown: true },
+{ brand: "Samsung", name: "Galaxy S serisi" },
+{ brand: "Samsung", name: "Galaxy A serisi" },
+{ brand: "Samsung", name: "Galaxy Z (katlanır)" },
+{ brand: "Samsung", name: "Galaxy M / diğer" },
+{ brand: "Samsung", name: "Modelimi bilmiyorum", unknown: true },
+{ brand: "Xiaomi", name: "Xiaomi / Mi serisi" },
+{ brand: "Xiaomi", name: "Redmi Note serisi" },
+{ brand: "Xiaomi", name: "Redmi serisi" },
+{ brand: "Xiaomi", name: "Poco serisi" },
+{ brand: "Xiaomi", name: "Modelimi bilmiyorum", unknown: true },
+{ brand: "Diğer", name: "Diğer telefon" },
+{ brand: "Diğer", name: "Tablet" }
 ];
 window.REPAIRS = [
-{ id: "ekran",   name: "Ekran değişimi",         hint: "Kırık, çizgili ya da dokunmatik çalışmıyor", group: "sik", mins: "", prices: null },
-{ id: "batarya", name: "Batarya değişimi",       hint: "Çabuk bitiyor, şişti, kendini kapatıyor", group: "sik", mins: "", prices: null },
-{ id: "sarj",    name: "Şarj soketi değişimi",   hint: "Şarj almıyor, kablo oynuyor", group: "sik", mins: "", prices: null },
-{ id: "anakart", name: "Anakart tamiri",         hint: "Açılmıyor, logoda takılıyor", group: "teshis", mins: "", prices: null, diag: true },
-{ id: "su",      name: "Suya düşen, ıslanan cihaz", hint: "Su, çay ya da başka bir sıvı değdi", group: "teshis", mins: "", prices: null, diag: true },
-{ id: "yazilim", name: "Yazılım işleri",         hint: "Donuyor, yavaşladı ya da güncelleme sorunu", group: "diger", mins: "", prices: null },
-{ id: "guc",     name: "Güç tuşu tamiri",        hint: "Tuş basmıyor ya da takılı kaldı", group: "diger", mins: "", prices: null },
-{ id: "ses",     name: "Hoparlör ve mikrofon",   hint: "Ses gelmiyor, karşı taraf duymuyor", group: "diger", mins: "", prices: null },
+{ id: "ekran",   name: "Ekran değişimi",         hint: "Kırık, çizgili ya da dokunmatik çalışmıyor", group: "sik", mins: "" },
+{ id: "batarya", name: "Batarya değişimi",       hint: "Çabuk bitiyor, şişti, kendini kapatıyor", group: "sik", mins: "" },
+{ id: "sarj",    name: "Şarj soketi değişimi",   hint: "Şarj almıyor, kablo oynuyor", group: "sik", mins: "" },
+{ id: "anakart", name: "Anakart tamiri",         hint: "Açılmıyor, logoda takılıyor", group: "teshis", mins: "", diag: true },
+{ id: "su",      name: "Suya düşen, ıslanan cihaz", hint: "Su, çay ya da başka bir sıvı değdi", group: "teshis", mins: "", diag: true },
+{ id: "yazilim", name: "Yazılım işleri",         hint: "Donuyor, yavaşladı ya da güncelleme sorunu", group: "diger", mins: "" },
+{ id: "guc",     name: "Güç tuşu tamiri",        hint: "Tuş basmıyor ya da takılı kaldı", group: "diger", mins: "" },
+{ id: "ses",     name: "Hoparlör ve mikrofon",   hint: "Ses gelmiyor, karşı taraf duymuyor", group: "diger", mins: "" },
 { id: "tablet",  name: "Tablet tamiri",          hint: "Tablette ekran, batarya, şarj", device: { brand: "Diğer", model: "Tablet" } }
 ];
-window.DEMO_PRICES = true;
-window.DEMO_TABLE = {
-ekran:   [9000, 5500, 2500],
-batarya: [2500, 1600, 800],
-sarj:    [2000, 1300, 700],
-yazilim: [600, 500, 400],
-guc:     [1200, 800, 500],
-ses:     [1200, 800, 500],
-tablet:  [2500, 2000, 1500]
-};
 window.HERO_PHOTOS = {
 ekran:   { src: "assets/images/arka-cam-hasari.webp",   alt: "Camı kırılmış, tamir tezgâhında bekleyen mavi bir telefon" },
 anakart: { src: "assets/images/anakart-mikroskop.webp", alt: "Mikroskop altında onarılan bir telefon anakartı" }

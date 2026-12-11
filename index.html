@@ -24,7 +24,7 @@
 <meta name="twitter:card" content="summary_large_image">
 <link rel="preload" href="assets/fonts/bricolage-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="data/site-config.json?v=dbf12dc9" as="fetch" crossorigin>
-<link rel="stylesheet" href="style.css?v=9a79a60c">
+<link rel="stylesheet" href="style.css?v=bb8024ce">
 <!-- Yerel arama için işletme bilgisi (schema.org). Ad, telefon, adres, konum ve saatler yayında data/site-config.json'dan
      yeniden üretilir (node .claude/yayin.js); burayı elle güncellemek gerekmez. Açıklama ve görsel buradan alınır. -->
 <script type="application/ld+json">
@@ -83,7 +83,7 @@
   <div class="wrap top-in">
     <a class="logo" href="#"><span class="logo-mark" data-shop="initial"></span><span data-shop="name"></span></a>
     <nav class="nav" aria-label="Ana menü">
-      <a href="#fiyat">Fiyat öğren</a>
+      <a href="#sorun">Arıza bildir</a>
       <a href="#hizmetler">Hizmetler</a>
       <a href="#cihazlar">Alım-satım</a>
       <a href="#sss">Sık sorulanlar</a>
@@ -110,7 +110,7 @@
         <a class="btn btn-accent" data-wa="Merhaba, telefonum için tamir bilgisi almak istiyorum. Cihazım ve sorunu: " href="#" target="_blank" rel="noopener noreferrer">WhatsApp'tan yaz</a>
         <a class="btn btn-line" data-call href="#">Hemen ara</a>
       </div>
-      <p class="hero-jump"><a href="#fiyat">ya da üç tıkta tahmini fiyatı görün ↓</a></p>
+      <p class="hero-jump"><a href="#sorun">ya da üç tıkta sorununuzu seçin ↓</a></p>
       <ul class="fis" id="heroFis" aria-label="Dükkân hakkında"></ul>
     </div>
     <div class="hero-art">
@@ -120,15 +120,15 @@
     </div>
   </section>
 
-  <section class="band" id="fiyat">
+  <section class="band" id="sorun">
     <div class="wrap est">
       <div class="est-head">
-        <h2 id="estTitle">Üç tıkta tahmini fiyat.</h2>
-        <p class="muted" id="estLead"></p>
+        <h2 id="estTitle">Sorunu seçin, WhatsApp'ta konuşalım.</h2>
+        <p class="muted" id="estLead">Marka, model ve sorunu seçin; mesajınız hazır hâlde WhatsApp'a düşsün. Cihazınıza uygun çözümü ve ücreti yazışarak söyleyelim.</p>
         <ul class="why">
-          <li><b>Model:</b> yeni ve üst modellerde parça genelde pahalıdır.</li>
-          <li><b>Parça seçimi:</b> yüksek kaliteli (A kalite) yedek parça ya da isteğe göre muadil / orijinal çıkma parça seçenekleri; fiyat seçime göre değişir.</li>
-          <li><b>Hasarın boyutu:</b> ekranla birlikte çerçeve veya anakart etkilendiyse fiyat değişir.</li>
+          <li><b>Tekrar anlatmayın:</b> model ve sorun mesajda yazılı gelir.</li>
+          <li><b>Parça seçeneği sizde:</b> yüksek kaliteli (A kalite) yedek parça ya da isteğe göre muadil / orijinal çıkma parça.</li>
+          <li><b>Onay sizde:</b> siz onaylamadan hiçbir işleme başlamayız.</li>
         </ul>
         <p class="faq-jump"><a href="#sss-veri">Fotoğraflarım, verilerim silinir mi?</a></p>
       </div>
@@ -144,15 +144,8 @@
     </div>
   </section>
 
-  <section class="wrap sec" id="fiyat-listesi" aria-labelledby="plTitle">
-    <h2 id="plTitle">Tahmini Tamir Fiyat &amp; Süre Listesi</h2>
-    <div id="plBox" aria-live="polite"><p class="muted">Fiyat listesi yükleniyor…</p></div>
-    <p class="pl-note">Fiyatlar tahmini olup güncel parça durumuna göre WhatsApp'tan teyit edilir; işlemler A Kalite yedek parça veya isteğe göre muadil/çıkma seçenekleriyle yapılır.</p>
-  </section>
-
   <section class="wrap sec" id="hizmetler">
     <h2>Neleri tamir ediyoruz?</h2>
-    <p class="svc-note" id="svcNote"></p>
     <div class="svc" id="svcGrid"></div>
   </section>
 
@@ -243,9 +236,8 @@
   <a data-maps href="#" target="_blank" rel="noopener noreferrer">Yol tarifi</a>
 </nav>
 
-<script src="data.js?v=898001f9"></script>
+<script src="data.js?v=4fedc73b"></script>
 <script src="config.js?v=1353dae2"></script>
-<script src="app.js?v=94122bd7"></script>
-<script src="fiyat-listesi.js?v=aaea94f6"></script>
+<script src="app.js?v=f9fb18a3"></script>
 </body>
 </html>

@@ -1,11 +1,7 @@
 window.SITE.then(function (S) {
 const $ = (s, r = document) => r.querySelector(s);
-const tl = n => n.toLocaleString("tr-TR") + " ₺";
 const wa = msg => `https://wa.me/${S.whatsapp}?text=${encodeURIComponent(msg)}`;
-const prices = r => r.prices || (window.DEMO_PRICES && DEMO_TABLE[r.id]) || null;
-const isDemo = r => !r.prices && !!prices(r);
-const hasPrices = REPAIRS.some(r => prices(r));
-const range = mid => [Math.round(mid * 0.9 / 50) * 50, Math.round(mid * 1.1 / 50) * 50];
+const esc = s => String(s).replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
 const svg = d => `<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${d}</svg>`;
 const ICONS = {
 ekran:   '<rect x="6" y="2.5" width="12" height="19" rx="2.5"/><path d="M9.5 7.5l3 3-2 2 3.5 4"/>',
@@ -148,21 +144,13 @@ else return;
 e.preventDefault();
 cs[i].click();
 });
-const priceLine = r => prices(r) ? `${tl(range(Math.min(...prices(r)))[0])}'den başlayan` : r.diag ? "Teşhisle belirlenir" : "Fiyat için yazın";
 $("#svcGrid").innerHTML = REPAIRS.map(r => `
-<a class="svc-card" href="#fiyat" data-repair="${r.id}">
+<a class="svc-card" href="#sorun" data-repair="${r.id}">
 <span class="svc-ico">${svg(ICONS[r.id] || "")}</span>
 <h3>${r.name}</h3>
 <p class="svc-hint">${r.hint}</p>
-<p><b>${priceLine(r)}</b></p>${r.mins ? `\n      <p>${r.mins}</p>` : ""}
+<p class="svc-go"><b>${r.diag ? "Önce teşhis · " : ""}Seç, WhatsApp'tan yaz</b><span aria-hidden="true"> →</span></p>${r.mins ? `\n      <p>${r.mins}</p>` : ""}
 </a>`).join("");
-if (REPAIRS.some(isDemo)) $("#svcNote").innerHTML = `<span class="demo-tag">Örnek</span> Kartlardaki fiyatlar örnektir; kesin fiyat cihaz görüldükten sonra verilir.`;
-else $("#svcNote").remove();
-$("#estTitle").textContent = hasPrices ? "Üç tıkta tahmini fiyat." : "Modelini seç, fiyatı söyleyelim.";
-$("#estLead").textContent = hasPrices
-? "Kesin fiyat cihazı gördükten sonra netleşir. Bu rakam aradığınız aralığı bilmeniz içindir."
-: "Marka, model ve sorunu seçin; hazır mesajı WhatsApp'a taşıyalım, fiyatı hemen söyleyelim.";
-const tierIdx = { pro: 0, mid: 1, eco: 2 };
 const brands = [...new Set(MODELS.map(m => m.brand))];
 const st = { brand: null, model: null, repairs: [] }; // repairs: seçilen arıza id'leri, REPAIRS sırasıyla
 const toggleRepair = id => {
@@ -206,63 +194,24 @@ const reps = faults.filter(r => st.repairs.includes(r.id));
 if (!st.model || !reps.length) { box.className = "result"; box.innerHTML = ""; return; }
 if (!box.classList.contains("on")) reveal(box);
 const model = MODELS.find(m => m.name === st.model && m.brand === st.brand);
-const device = model.brand === "Diğer" ? model.name : `${model.brand} ${model.name}`;
+const device = model.brand === "Diğer" || model.brand === "Apple" || model.name.startsWith(model.brand) ? model.name : `${model.brand} ${model.name}`;
 const names = reps.map(r => r.name);
-const list = names.length === 1 ? `"${names[0]}"` : names.join(", ");
-const many = reps.length > 1;
-const msg = many
-? `Merhaba, ${device} cihazımda şu işler için fiyat ve süre öğrenmek istiyorum: ${list}.`
-: `Merhaba, ${device} cihazımda ${list} konusunda fiyat ve süre öğrenmek istiyorum.`;
-box.className = "result on" + (many ? " multi" : "");
-const btn = (m, label) => `<a class="btn btn-accent" href="${wa(m)}" target="_blank" rel="noopener noreferrer">${label}</a>`;
-if (!model.tier) {
-const ask = `Merhaba, ${model.brand} telefonumun modelini bilmiyorum. ${many ? `Şu işler için fiyat öğrenmek istiyorum: ${list}.` : `${list} konusunda fiyat öğrenmek istiyorum.`}`;
+const many = reps.length > 1, diag = reps.some(r => r.diag);
+const sorun = `${many ? "Sorunlar" : "Sorun"}: ${names.join(", ")}.`;
+const msg = model.unknown
+? `Merhaba, ${model.brand} telefonum için bilgi almak istiyorum, modelini bilmiyorum. ${sorun}`
+: `Merhaba, ${device} cihazım için bilgi almak istiyorum. ${sorun}`;
+const head = model.unknown ? "Modeli birlikte bulalım" : diag ? "Önce bakalım, sonra söyleyelim" : "Mesajınız hazır";
+const meta = model.unknown
+? "Model adı telefonun Ayarlar › Telefon hakkında bölümünde yazar. Bulamazsanız arka yüzünün fotoğrafını WhatsApp'tan gönderin."
+: `${diag ? "Bu sorunda önce teşhis gerekir; cihazı görmeden net bilgi vermek doğru olmaz. " : "Parça seçeneklerini ve ücreti WhatsApp'ta konuşalım. "}${S.warrantyMonths} ay işçilik garantisi (sıvı teması ve darbe hariç) · Onayınız olmadan işlem yapılmaz.`;
+box.className = "result on";
 box.innerHTML = `
-<div><div class="r-label">${model.brand} · ${names.join(" + ")}</div>
-<div class="r-price r-small">Modeli birlikte bulalım</div>
-<div class="r-meta">Model adı telefonun Ayarlar › Telefon hakkında bölümünde yazar. Bulamazsanız arka yüzünün fotoğrafını WhatsApp'tan gönderin.</div></div>
-${btn(ask, "WhatsApp'tan yaz")}`;
-return;
-}
-const rows = reps.map(r => {
-const pr = prices(r);
-const rg = pr && range(pr[tierIdx[model.tier]]);
-return { r, rg, demo: isDemo(r), text: rg ? `${tl(rg[0])} – ${tl(rg[1])}` : r.diag ? "Önce teşhis" : "Fiyat için yazın" };
-});
-const priced = rows.filter(x => x.rg), open = rows.filter(x => !x.rg);
-const demo = rows.some(x => x.demo);
-const meta = `${S.warrantyMonths} ay işçilik garantisi (sıvı teması ve darbe hariç) · Onayınız olmadan işlem yapılmaz`;
-const demoNote = demo ? "<br>Örnek rakamdır; dükkânın güncel fiyatı farklı olabilir." : "";
-if (!many) {
-const x = rows[0], rep = x.r;
-const mins = rep.mins ? `Tahmini süre: ${rep.mins} · ` : "";
-box.innerHTML = x.rg ? `
-<div><div class="r-label">${device} · ${rep.name}${x.demo ? ' <span class="demo-tag">Örnek fiyat</span>' : ""}</div>
-<div class="r-price">${x.text}</div>
-<div class="r-meta">${mins}${meta}${demoNote}</div></div>
-${btn(msg, "WhatsApp'tan kesin fiyat al")}` : `
-<div><div class="r-label">${device} · ${rep.name}</div>
-<div class="r-price r-small">${rep.diag ? "Önce teşhis gerekir" : "Fiyatı hemen söyleyelim"}</div>
-<div class="r-meta">${rep.diag
-? "Cihazı görmeden net fiyat vermek doğru olmaz. Bize yazın ya da getirin."
-: "Modeli ve sorunu iletin, fiyatı söyleyelim. Onayınız olmadan işlem yapılmaz."}</div></div>
-${btn(msg, "WhatsApp'tan yaz")}`;
-return;
-}
-const sum = priced.reduce((a, x) => [a[0] + x.rg[0], a[1] + x.rg[1]], [0, 0]);
-const head = priced.length
-? `<div class="r-price">${tl(sum[0])} – ${tl(sum[1])}${open.length ? '<span class="r-plus"> + teşhis</span>' : ""}</div>`
-: `<div class="r-price r-small">Önce teşhis gerekir</div>`;
-const why = open.length
-? `${open.map(x => x.r.name).join(", ")} için fiyat cihaz görülünce netleşir${priced.length ? "; toplam yalnızca fiyatı belli işleri kapsar" : ""}. `
-: "";
-box.innerHTML = `
-<div class="r-body"><div class="r-label">${device} · ${reps.length} işlem${demo ? ' <span class="demo-tag">Örnek fiyat</span>' : ""}</div>
-<ul class="r-lines">${rows.map(x => `<li><span>${x.r.name}</span><b>${x.text}</b></li>`).join("")}</ul>
-<div class="r-label">${priced.length ? "Tahmini toplam" : ""}</div>
-${head}
-<div class="r-meta">${why}Birden fazla iş birlikte yapılınca toplam değişebilir. ${meta}${demoNote}</div></div>
-${btn(msg, priced.length && !open.length ? "WhatsApp'tan kesin fiyat al" : "WhatsApp'tan yaz")}`;
+<div class="r-body"><div class="r-label">${esc(model.unknown ? model.brand : device)} · ${esc(names.join(" + "))}</div>
+<div class="r-price r-small">${head}</div>
+<p class="r-msg"><span class="sr-only">Gönderilecek mesaj: </span>${esc(msg)}</p>
+<div class="r-meta">${meta}</div></div>
+<a class="btn btn-accent" href="${wa(msg)}" target="_blank" rel="noopener noreferrer">WhatsApp'ta gönder</a>`;
 }
 renderEstimator();
 $("#svcGrid").addEventListener("click", e => {
